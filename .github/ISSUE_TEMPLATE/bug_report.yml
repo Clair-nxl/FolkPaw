@@ -1,0 +1,50 @@
+name: Bug 报告
+description: 报告崩溃、渲染异常、规则不生效等问题
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: 感谢反馈！请尽量填写完整信息，方便复现。安全漏洞请走 Security → Report a vulnerability，不要公开提交。
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / 提交
+      placeholder: "0.1.0 或 commit hash"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 系统环境
+      placeholder: "Windows 11 23H2 / WebView2 版本 / 屏幕缩放 125%"
+    validations:
+      required: true
+  - type: dropdown
+    id: pet
+    attributes:
+      label: 涉及角色 / 模式
+      options:
+        - 14 只角色之一（精灵模式）
+        - demo_live2d（Live2D 模式）
+        - demo_3d_glb（3D GLB 模式）
+        - demo_3d_vrm（3D VRM 模式）
+        - 通用 / 与角色无关
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: "1. 启动 pnpm tauri dev\n2. 右键切换角色到 ...\n3. 双击 ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果与实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / 截图
+      description: 终端报错、DevTools 控制台输出或截图
+      render: text

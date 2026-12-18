@@ -1,0 +1,54 @@
+schema: 1
+petId: jiangshi
+
+intents:
+  rest:      { interrupt: soft }
+  celebrate: { interrupt: hard }
+  talk:      { interrupt: soft }
+
+rules:
+  - id: hourly_patrol
+    when:
+      all:
+        - time: "08:00-20:00"
+        - pet.state: idle
+    do:
+      - anim: happy
+      - say: "……时辰到，巡……逻。"
+    weight: 0.45
+    cooldown: 45m
+    chance: 0.4
+  - id: sitting_reminder
+    when:
+      all:
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "pycharm64.exe", "devenv.exe", "winword.exe", "EXCEL.EXE", "wps.exe", "chrome.exe", "msedge.exe"]
+        - user.idle_minutes: "< 2"
+        - pet.state: idle
+    do:
+      - fx: runes
+      - say: "坐太久了……棺材板都替你响了，起来走走。"
+    weight: 0.5
+    cooldown: 30m
+    chance: 0.35
+    requiresPermission: window.foreground
+  - id: night_bloodmoon
+    when:
+      all:
+        - time: "23:00-05:00"
+        - pet.state: idle
+    do:
+      - fx: moon
+      - say: "子时阴气重，早些安歇……莫要回头。"
+    weight: 0.75
+    cooldown: 40m
+  - id: talisman_rage
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - fx: runes
+      - say: "符纸掉了——谁捏的！"
+      - mood: { anger: "+0.4" }
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+    intent: celebrate

@@ -1,0 +1,44 @@
+schema: 1
+petId: anansi
+
+intents:
+  rest:      { interrupt: soft }
+  celebrate: { interrupt: hard }
+  talk:      { interrupt: soft }
+
+rules:
+  - id: night_web
+    when:
+      all:
+        - time: "21:00-04:00"
+        - pet.state: idle
+    do:
+      - anim: happy
+      - fx: web
+      - say: "夜里织网最顺手，顺便给你讲个故事？"
+    weight: 0.8
+    cooldown: 30m
+  - id: focus_web
+    when:
+      all:
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "pycharm64.exe", "devenv.exe", "winword.exe", "EXCEL.EXE", "wps.exe", "chrome.exe", "msedge.exe"]
+        - pet.state: idle
+    do:
+      - anim: happy
+      - fx: web
+      - say: "任务像蚊子一样多？别慌，我替你织张网理一理。"
+    weight: 0.4
+    cooldown: 35m
+    chance: 0.3
+    requiresPermission: window.foreground
+  - id: pinch_prank
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - fx: eyes
+      - say: "捏蜘蛛？小心我用八条腿报复你。"
+      - mood: { anger: "+0.4" }
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+    intent: celebrate

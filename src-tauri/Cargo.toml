@@ -1,0 +1,43 @@
+[package]
+name = "folkpaw"
+version = "0.1.0"
+description = "FolkPaw · 民俗灵宠桌面宠物平台"
+authors = ["FolkPaw"]
+edition = "2021"
+
+# 库入口：main.rs 只负责调用这里，方便以后做移动端/测试复用
+[lib]
+name = "folkpaw_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+# Tauri 2 的构建脚本，负责生成上下文与权限 schema
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# Tauri 2 核心；tray-icon 开启系统托盘能力
+tauri = { version = "2", features = ["tray-icon"] }
+# 序列化：IPC 参数/事件负载
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Windows 平台专用依赖：只用到只读的系统查询 API
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_System_Threading",
+  "Win32_System_SystemInformation",
+  "Win32_System_Power",
+  "Win32_UI_Shell",
+] }
+
+[profile.release]
+# 发布包体积优先：lto + strip + 体积优化
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

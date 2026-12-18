@@ -1,0 +1,53 @@
+schema: 1
+petId: ghost_captain
+
+intents:
+  rest:      { interrupt: soft }
+  celebrate: { interrupt: hard }
+  talk:      { interrupt: soft }
+
+rules:
+  - id: night_voyage
+    when:
+      all:
+        - time: "23:00-05:00"
+        - pet.state: idle
+    do:
+      - anim: happy
+      - fx: moon
+      - say: "血月升起，起锚——"
+    weight: 0.85
+    cooldown: 30m
+    intent: rest
+  - id: low_battery_alert
+    when:
+      all:
+        - system.on_battery: true
+    do:
+      - fx: ghostfire
+      - say: "鬼船警报：能量见底了，快找处码头补给。"
+    weight: 0.8
+    cooldown: 40m
+  - id: focus_peek
+    when:
+      all:
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "pycharm64.exe", "devenv.exe", "winword.exe", "EXCEL.EXE", "wps.exe", "chrome.exe", "msedge.exe"]
+        - pet.state: idle
+    do:
+      - anim: happy
+      - say: "这么晚还在赶路？雾大，靠岸歇一歇。"
+    weight: 0.35
+    cooldown: 35m
+    chance: 0.3
+    requiresPermission: window.foreground
+  - id: pinch_curse
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - fx: runes
+      - say: "别碰我的罗盘……诅咒会缠上你的。"
+      - mood: { anger: "+0.4" }
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+    intent: celebrate

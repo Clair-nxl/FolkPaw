@@ -1,0 +1,25 @@
+schema: 1
+petId: demo_3d_vrm
+
+rules:
+  - id: pinch_react
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - fx: sparkle
+      - say: "再捏我就要生气了哦。"
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+  - id: work_peek
+    when:
+      all:
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "chrome.exe", "msedge.exe"]
+        - pet.state: idle
+    do:
+      - anim: happy
+      - say: "工作辛苦啦，起来活动一下。"
+    weight: 0.35
+    cooldown: 30m
+    chance: 0.3
+    requiresPermission: window.foreground

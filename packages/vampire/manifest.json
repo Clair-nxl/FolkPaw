@@ -1,0 +1,326 @@
+{
+  "schemaVersion": "1.0",
+  "id": "vampire",
+  "name": {
+    "zh-CN": "吸血鬼",
+    "en": "Vampire"
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "FolkPaw",
+    "url": "https://github.com/folkpaw/folkpaw"
+  },
+  "license": "CC-BY-4.0",
+  "minAppVersion": "0.1.0",
+  "region": "ZZ-EU",
+  "tags": [
+    "哥特",
+    "血月",
+    "贵族",
+    "蝙蝠"
+  ],
+  "summary": "猩红眼的哥特贵族吸血鬼，夜间活跃，低电量会发出“吸血警告”，斗篷一展化蝠群。",
+  "folklore_origin": "欧洲公版民间吸血鬼传说（罗马尼亚/喀尔巴阡民俗）",
+  "content_warning": "含獠牙、血雾与哥特惊悚",
+  "gore_level": 1,
+  "style_variants": {
+    "folklore_dark": {
+      "label": "暗黑原味",
+      "saturation": 1.0,
+      "brightness": 1.0,
+      "goreFx": false,
+      "desc": "保留民俗原本的怪谈气质"
+    },
+    "gothic_gore": {
+      "label": "恐怖猎奇",
+      "saturation": 1.25,
+      "brightness": 0.92,
+      "goreFx": true,
+      "desc": "更浓烈阴冷，解锁猎奇特效"
+    },
+    "cute_counter": {
+      "label": "反差萌",
+      "saturation": 1.35,
+      "brightness": 1.12,
+      "goreFx": false,
+      "desc": "提亮配色，弱化恐怖感"
+    }
+  },
+  "persona": {
+    "personality": [
+      "优雅傲慢的哥特贵族，把吸血说成一种“礼貌的提醒”。",
+      "讨厌白天，夜间最活跃。",
+      "毒舌，但会认真提醒你喝水与早睡。"
+    ],
+    "speechStyle": "文雅的贵族腔，带一点讽刺与血腥玩笑",
+    "dialect": "zh-CN",
+    "greetings": {
+      "morning": [
+        "白天……拉上窗帘，别让光碰到我。"
+      ],
+      "night": [
+        "夜幕降临，我的时间到了。"
+      ]
+    }
+  },
+  "canvas": {
+    "width": 200,
+    "height": 240,
+    "anchor": [
+      0.5,
+      1.0
+    ],
+    "dpiScale": true
+  },
+  "slots": {
+    "body": {
+      "layers": [
+        "base/body.png"
+      ],
+      "z": 10
+    },
+    "face": {
+      "layers": [
+        "face/base.png"
+      ],
+      "z": 20,
+      "morph": [
+        "mouth",
+        "blush",
+        "eyeOpen"
+      ]
+    },
+    "hair": {
+      "layers": [
+        "hair/hair.png"
+      ],
+      "z": 30,
+      "optional": true
+    },
+    "hat": {
+      "layers": [
+        "hat/hat.png"
+      ],
+      "z": 40,
+      "optional": true
+    },
+    "top": {
+      "layers": [
+        "top/robe.png"
+      ],
+      "z": 50
+    },
+    "prop": {
+      "layers": [
+        "prop/prop.png"
+      ],
+      "z": 60,
+      "optional": true
+    },
+    "fx": {
+      "layers": [
+        "fx/aura.png"
+      ],
+      "z": 70,
+      "blend": "screen",
+      "optional": true
+    }
+  },
+  "skin_slots": [
+    "hat",
+    "top",
+    "prop",
+    "fx"
+  ],
+  "morph": {
+    "mouth": {
+      "type": "enum",
+      "values": {
+        "neutral": 0,
+        "smile": 1,
+        "angry": 2
+      }
+    },
+    "blush": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    "eyeOpen": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  },
+  "animations": {
+    "idle": {
+      "file": "anim/idle.json",
+      "loop": true,
+      "fps": 30
+    },
+    "sleep": {
+      "file": "anim/sleep.json",
+      "loop": true,
+      "fps": 12
+    },
+    "happy": {
+      "file": "anim/happy.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "annoyed": {
+      "file": "anim/annoyed.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "skill": {
+      "file": "anim/skill.json",
+      "loop": false,
+      "next": "idle"
+    }
+  },
+  "hotspots": [
+    {
+      "id": "cheek_l",
+      "shape": "rect",
+      "x": 64,
+      "y": 117,
+      "w": 26,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "cheek_r",
+      "shape": "rect",
+      "x": 110,
+      "y": 117,
+      "w": 26,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "head",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 110,
+      "rx": 55,
+      "ry": 42,
+      "action": "pat"
+    },
+    {
+      "id": "body",
+      "shape": "rect",
+      "x": 35,
+      "y": 159,
+      "w": 130,
+      "h": 80,
+      "action": "drag"
+    }
+  ],
+  "energy": {
+    "max": 100,
+    "regenPerMinute": 6,
+    "initial": 45
+  },
+  "skills": [
+    {
+      "id": "vampire_double_click",
+      "name": "斗篷化蝠",
+      "gesture": "double_click",
+      "cost": 15,
+      "cooldown": 6,
+      "animation": "skill",
+      "fx": "bats",
+      "duration": 2.6,
+      "say": [
+        "斗篷一展，黑夜就来了。",
+        "别抬头，蝙蝠可不长眼睛。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "斗篷化作蝙蝠群。",
+      "gentleSay": [
+        "一群小蝙蝠，飞去替你送个信。"
+      ]
+    },
+    {
+      "id": "vampire_long_press",
+      "name": "古堡血月",
+      "gesture": "long_press",
+      "cost": 25,
+      "cooldown": 12,
+      "animation": "skill",
+      "fx": "moon",
+      "duration": 2.8,
+      "say": [
+        "血月照古堡，晚宴该开始了。",
+        "这月色，像极了开胃酒。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "血月升起，古堡剪影浮现。",
+      "gentleSay": [
+        "今晚月色不错，适合散步。"
+      ],
+      "goreFx": "blood"
+    },
+    {
+      "id": "vampire_energy_full",
+      "name": "血雾警告",
+      "gesture": "energy_full",
+      "cost": 100,
+      "cooldown": 45,
+      "animation": "skill",
+      "fx": "bats",
+      "duration": 2.8,
+      "say": [
+        "血雾起了——该喝口水了，别学我。",
+        "再熬夜，我可要收“夜宵”了。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "猩红血雾弥漫。",
+      "gentleSay": [
+        "红雾散去，记得早点休息。"
+      ],
+      "goreFx": "blood"
+    }
+  ],
+  "behaviors": {
+    "file": "rules/vampire.rules.yaml"
+  },
+  "llm": {
+    "enabled": false,
+    "personaPrompt": "你是欧洲哥特传说中的吸血鬼贵族，用优雅毒舌的口吻讲怪谈，不超过80字。",
+    "storyTags": [
+      "哥特",
+      "血月",
+      "贵族",
+      "蝙蝠"
+    ],
+    "maxTokens": 180,
+    "temperature": 0.9,
+    "fallbackScripts": [
+      "story/offline-1.md"
+    ]
+  },
+  "permissions": [
+    "window.foreground",
+    "system.idle",
+    "system.battery"
+  ],
+  "privacy": {
+    "sendsWindowTitle": false,
+    "sendsUserText": false
+  },
+  "sprites": {
+    "idle": "sprites/idle.png",
+    "happy": "sprites/happy.png",
+    "angry": "sprites/angry.png"
+  }
+}

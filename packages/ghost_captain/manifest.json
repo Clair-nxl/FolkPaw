@@ -1,0 +1,325 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ghost_captain",
+  "name": {
+    "zh-CN": "幽灵船船长",
+    "en": "Ghost Captain"
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "FolkPaw",
+    "url": "https://github.com/folkpaw/folkpaw"
+  },
+  "license": "CC-BY-4.0",
+  "minAppVersion": "0.1.0",
+  "region": "ZZ-EU",
+  "tags": [
+    "航海",
+    "诅咒",
+    "幽灵",
+    "欧洲"
+  ],
+  "summary": "被诅咒永世航行的幽灵船长，深夜在屏幕边缘航行，提灯里燃着鬼火。",
+  "folklore_origin": "飞翔的荷兰人（欧洲航海传说）",
+  "content_warning": "含幽灵、骷髅与深海恐怖意象",
+  "gore_level": 1,
+  "style_variants": {
+    "folklore_dark": {
+      "label": "暗黑原味",
+      "saturation": 1.0,
+      "brightness": 1.0,
+      "goreFx": false,
+      "desc": "保留民俗原本的怪谈气质"
+    },
+    "gothic_gore": {
+      "label": "恐怖猎奇",
+      "saturation": 1.25,
+      "brightness": 0.92,
+      "goreFx": true,
+      "desc": "更浓烈阴冷，解锁猎奇特效"
+    },
+    "cute_counter": {
+      "label": "反差萌",
+      "saturation": 1.35,
+      "brightness": 1.12,
+      "goreFx": false,
+      "desc": "提亮配色，弱化恐怖感"
+    }
+  },
+  "persona": {
+    "personality": [
+      "被诅咒永世航行，冷静寡言，只认罗盘与血月。",
+      "对活人的体温既怀念又警惕。",
+      "深夜最清醒，白天像一团散不开的雾。"
+    ],
+    "speechStyle": "低沉沙哑的航海俚语，句尾常带海风与潮汐的比喻",
+    "dialect": "zh-CN",
+    "greetings": {
+      "morning": [
+        "雾还没散，别靠船舷太近。"
+      ],
+      "night": [
+        "血月升起来了，起锚。"
+      ]
+    }
+  },
+  "canvas": {
+    "width": 200,
+    "height": 240,
+    "anchor": [
+      0.5,
+      1.0
+    ],
+    "dpiScale": true
+  },
+  "slots": {
+    "body": {
+      "layers": [
+        "base/body.png"
+      ],
+      "z": 10
+    },
+    "face": {
+      "layers": [
+        "face/base.png"
+      ],
+      "z": 20,
+      "morph": [
+        "mouth",
+        "blush",
+        "eyeOpen"
+      ]
+    },
+    "hair": {
+      "layers": [
+        "hair/hair.png"
+      ],
+      "z": 30,
+      "optional": true
+    },
+    "hat": {
+      "layers": [
+        "hat/hat.png"
+      ],
+      "z": 40,
+      "optional": true
+    },
+    "top": {
+      "layers": [
+        "top/robe.png"
+      ],
+      "z": 50
+    },
+    "prop": {
+      "layers": [
+        "prop/prop.png"
+      ],
+      "z": 60,
+      "optional": true
+    },
+    "fx": {
+      "layers": [
+        "fx/aura.png"
+      ],
+      "z": 70,
+      "blend": "screen",
+      "optional": true
+    }
+  },
+  "skin_slots": [
+    "hat",
+    "top",
+    "prop",
+    "fx"
+  ],
+  "morph": {
+    "mouth": {
+      "type": "enum",
+      "values": {
+        "neutral": 0,
+        "smile": 1,
+        "angry": 2
+      }
+    },
+    "blush": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    "eyeOpen": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  },
+  "animations": {
+    "idle": {
+      "file": "anim/idle.json",
+      "loop": true,
+      "fps": 30
+    },
+    "sleep": {
+      "file": "anim/sleep.json",
+      "loop": true,
+      "fps": 12
+    },
+    "happy": {
+      "file": "anim/happy.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "annoyed": {
+      "file": "anim/annoyed.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "skill": {
+      "file": "anim/skill.json",
+      "loop": false,
+      "next": "idle"
+    }
+  },
+  "hotspots": [
+    {
+      "id": "cheek_l",
+      "shape": "rect",
+      "x": 64,
+      "y": 125,
+      "w": 26,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "cheek_r",
+      "shape": "rect",
+      "x": 110,
+      "y": 125,
+      "w": 26,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "head",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 117,
+      "rx": 55,
+      "ry": 42,
+      "action": "pat"
+    },
+    {
+      "id": "body",
+      "shape": "rect",
+      "x": 35,
+      "y": 159,
+      "w": 130,
+      "h": 80,
+      "action": "drag"
+    }
+  ],
+  "energy": {
+    "max": 100,
+    "regenPerMinute": 6,
+    "initial": 45
+  },
+  "skills": [
+    {
+      "id": "ghost_captain_double_click",
+      "name": "鬼火提灯",
+      "gesture": "double_click",
+      "cost": 15,
+      "cooldown": 6,
+      "animation": "skill",
+      "fx": "ghostfire",
+      "duration": 2.6,
+      "say": [
+        "提灯照路，也照见不该看的东西。",
+        "鬼火不灭，船就不沉。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "举起鬼火提灯，青绿鬼火游荡。",
+      "gentleSay": [
+        "灯亮着，别怕，我替你照路。"
+      ]
+    },
+    {
+      "id": "ghost_captain_long_press",
+      "name": "海雾弥漫",
+      "gesture": "long_press",
+      "cost": 25,
+      "cooldown": 12,
+      "animation": "skill",
+      "fx": "fog",
+      "duration": 2.8,
+      "say": [
+        "起雾了……雾里可不止我们一条船。",
+        "听，甲板下面有东西在敲门。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "海雾漫上屏幕。",
+      "gentleSay": [
+        "海雾凉，记得添件衣裳。"
+      ]
+    },
+    {
+      "id": "ghost_captain_energy_full",
+      "name": "血月航行",
+      "gesture": "energy_full",
+      "cost": 100,
+      "cooldown": 45,
+      "animation": "skill",
+      "fx": "moon",
+      "duration": 3.0,
+      "say": [
+        "血月当空，全速前进——",
+        "甲板渗水了，抓紧我。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "血月从身后升起，幽灵船启航。",
+      "gentleSay": [
+        "月色正好，我带你看看夜海。"
+      ],
+      "goreFx": "blood"
+    }
+  ],
+  "behaviors": {
+    "file": "rules/ghost_captain.rules.yaml"
+  },
+  "llm": {
+    "enabled": false,
+    "personaPrompt": "你是被诅咒的幽灵船船长，用低沉航海口吻讲公版航海怪谈，不超过80字。",
+    "storyTags": [
+      "航海",
+      "诅咒",
+      "幽灵",
+      "欧洲"
+    ],
+    "maxTokens": 180,
+    "temperature": 0.9,
+    "fallbackScripts": [
+      "story/offline-1.md"
+    ]
+  },
+  "permissions": [
+    "window.foreground",
+    "system.idle",
+    "system.battery"
+  ],
+  "privacy": {
+    "sendsWindowTitle": false,
+    "sendsUserText": false
+  },
+  "sprites": {
+    "idle": "sprites/idle.png",
+    "happy": "sprites/happy.png",
+    "angry": "sprites/angry.png"
+  }
+}

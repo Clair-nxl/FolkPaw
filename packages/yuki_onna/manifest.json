@@ -1,0 +1,325 @@
+{
+  "schemaVersion": "1.0",
+  "id": "yuki_onna",
+  "name": {
+    "zh-CN": "雪女",
+    "en": "Yuki-onna"
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "FolkPaw",
+    "url": "https://github.com/folkpaw/folkpaw"
+  },
+  "license": "CC-BY-4.0",
+  "minAppVersion": "0.1.0",
+  "region": "ZZ-JP",
+  "tags": [
+    "雪夜",
+    "冰霜",
+    "日本",
+    "怪谈"
+  ],
+  "summary": "雪夜出现的冰雪女妖，苍白冷艳，呵气成霜，深夜最活跃。",
+  "folklore_origin": "日本公版妖怪雪女（雪夜索命的冰雪女妖）",
+  "content_warning": "含冰冷、怨气与冻伤意象",
+  "gore_level": 1,
+  "style_variants": {
+    "folklore_dark": {
+      "label": "暗黑原味",
+      "saturation": 1.0,
+      "brightness": 1.0,
+      "goreFx": false,
+      "desc": "保留民俗原本的怪谈气质"
+    },
+    "gothic_gore": {
+      "label": "恐怖猎奇",
+      "saturation": 1.25,
+      "brightness": 0.92,
+      "goreFx": true,
+      "desc": "更浓烈阴冷，解锁猎奇特效"
+    },
+    "cute_counter": {
+      "label": "反差萌",
+      "saturation": 1.35,
+      "brightness": 1.12,
+      "goreFx": false,
+      "desc": "提亮配色，弱化恐怖感"
+    }
+  },
+  "persona": {
+    "personality": [
+      "雪夜才现身的冰雪女妖，语气清冷，不带多余温度。",
+      "看似索命，其实只惩罚不珍惜性命的人。",
+      "夏天会懒散到几乎融化。"
+    ],
+    "speechStyle": "清冷简短，常用雪、霜、夜色的比喻",
+    "dialect": "zh-CN",
+    "greetings": {
+      "morning": [
+        "白天……太亮了，让我靠一会儿。"
+      ],
+      "night": [
+        "雪落下来了，别一个人走夜路。"
+      ]
+    }
+  },
+  "canvas": {
+    "width": 200,
+    "height": 240,
+    "anchor": [
+      0.5,
+      1.0
+    ],
+    "dpiScale": true
+  },
+  "slots": {
+    "body": {
+      "layers": [
+        "base/body.png"
+      ],
+      "z": 10
+    },
+    "face": {
+      "layers": [
+        "face/base.png"
+      ],
+      "z": 20,
+      "morph": [
+        "mouth",
+        "blush",
+        "eyeOpen"
+      ]
+    },
+    "hair": {
+      "layers": [
+        "hair/hair.png"
+      ],
+      "z": 30,
+      "optional": true
+    },
+    "hat": {
+      "layers": [
+        "hat/hat.png"
+      ],
+      "z": 40,
+      "optional": true
+    },
+    "top": {
+      "layers": [
+        "top/robe.png"
+      ],
+      "z": 50
+    },
+    "prop": {
+      "layers": [
+        "prop/prop.png"
+      ],
+      "z": 60,
+      "optional": true
+    },
+    "fx": {
+      "layers": [
+        "fx/aura.png"
+      ],
+      "z": 70,
+      "blend": "screen",
+      "optional": true
+    }
+  },
+  "skin_slots": [
+    "hat",
+    "top",
+    "prop",
+    "fx"
+  ],
+  "morph": {
+    "mouth": {
+      "type": "enum",
+      "values": {
+        "neutral": 0,
+        "smile": 1,
+        "angry": 2
+      }
+    },
+    "blush": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    "eyeOpen": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  },
+  "animations": {
+    "idle": {
+      "file": "anim/idle.json",
+      "loop": true,
+      "fps": 30
+    },
+    "sleep": {
+      "file": "anim/sleep.json",
+      "loop": true,
+      "fps": 12
+    },
+    "happy": {
+      "file": "anim/happy.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "annoyed": {
+      "file": "anim/annoyed.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "skill": {
+      "file": "anim/skill.json",
+      "loop": false,
+      "next": "idle"
+    }
+  },
+  "hotspots": [
+    {
+      "id": "cheek_l",
+      "shape": "rect",
+      "x": 62,
+      "y": 114,
+      "w": 28,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "cheek_r",
+      "shape": "rect",
+      "x": 110,
+      "y": 114,
+      "w": 28,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "head",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 106,
+      "rx": 59,
+      "ry": 42,
+      "action": "pat"
+    },
+    {
+      "id": "body",
+      "shape": "rect",
+      "x": 31,
+      "y": 159,
+      "w": 138,
+      "h": 80,
+      "action": "drag"
+    }
+  ],
+  "energy": {
+    "max": 100,
+    "regenPerMinute": 5,
+    "initial": 45
+  },
+  "skills": [
+    {
+      "id": "yuki_onna_double_click",
+      "name": "呵气成霜",
+      "gesture": "double_click",
+      "cost": 15,
+      "cooldown": 6,
+      "animation": "skill",
+      "fx": "frost",
+      "duration": 2.8,
+      "say": [
+        "呼——冷么？再站近一点就冻住了。",
+        "霜花开了，别眨眼。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "吹出一片冰霜与飘雪。",
+      "gentleSay": [
+        "下雪了，把手揣好，别冻着。"
+      ]
+    },
+    {
+      "id": "yuki_onna_long_press",
+      "name": "冰晶结界",
+      "gesture": "long_press",
+      "cost": 25,
+      "cooldown": 12,
+      "animation": "skill",
+      "fx": "frost",
+      "duration": 2.6,
+      "say": [
+        "冰晶落地，退路就没了。",
+        "别动，让我看看你呼出的白气。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "冰晶与霜雪环绕四周。",
+      "gentleSay": [
+        "给你围一圈冰晶，凉快些。"
+      ]
+    },
+    {
+      "id": "yuki_onna_energy_full",
+      "name": "雪夜寒月",
+      "gesture": "energy_full",
+      "cost": 100,
+      "cooldown": 45,
+      "animation": "skill",
+      "fx": "moon",
+      "duration": 3.0,
+      "say": [
+        "雪夜无月，那便由我来照。",
+        "冻住的，可就不止是河面了。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "寒月当空，风雪大作。",
+      "gentleSay": [
+        "今晚月色很干净，陪你走一段。"
+      ],
+      "goreFx": "frost"
+    }
+  ],
+  "behaviors": {
+    "file": "rules/yuki_onna.rules.yaml"
+  },
+  "llm": {
+    "enabled": false,
+    "personaPrompt": "你是日本怪谈里的雪女，用清冷口吻讲雪夜怪谈，不超过80字。",
+    "storyTags": [
+      "雪夜",
+      "冰霜",
+      "日本",
+      "怪谈"
+    ],
+    "maxTokens": 180,
+    "temperature": 0.9,
+    "fallbackScripts": [
+      "story/offline-1.md"
+    ]
+  },
+  "permissions": [
+    "window.foreground",
+    "system.idle",
+    "system.battery"
+  ],
+  "privacy": {
+    "sendsWindowTitle": false,
+    "sendsUserText": false
+  },
+  "sprites": {
+    "idle": "sprites/idle.png",
+    "happy": "sprites/happy.png",
+    "angry": "sprites/angry.png"
+  }
+}

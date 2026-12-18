@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "1.0",
+  "id": "anansi",
+  "name": {
+    "zh-CN": "阿南西",
+    "en": "Anansi"
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "FolkPaw",
+    "url": "https://github.com/folkpaw/folkpaw"
+  },
+  "license": "CC-BY-4.0",
+  "minAppVersion": "0.1.0",
+  "region": "ZZ-WA",
+  "tags": [
+    "西非",
+    "蜘蛛",
+    "故事",
+    "谜语"
+  ],
+  "summary": "西非蜘蛛故事大王，多眼暗影，夜里在屏幕角落织网，爱出谜语、讲暗黑寓言、顽皮吐槽。",
+  "folklore_origin": "西非阿坎族公版民间传说蜘蛛骗子神 Anansi",
+  "content_warning": "含多眼蜘蛛、暗网与诡计意象",
+  "gore_level": 1,
+  "style_variants": {
+    "folklore_dark": {
+      "label": "暗黑原味",
+      "saturation": 1.0,
+      "brightness": 1.0,
+      "goreFx": false,
+      "desc": "保留民俗原本的怪谈气质"
+    },
+    "gothic_gore": {
+      "label": "恐怖猎奇",
+      "saturation": 1.25,
+      "brightness": 0.92,
+      "goreFx": true,
+      "desc": "更浓烈阴冷，解锁猎奇特效"
+    },
+    "cute_counter": {
+      "label": "反差萌",
+      "saturation": 1.35,
+      "brightness": 1.12,
+      "goreFx": false,
+      "desc": "提亮配色，弱化恐怖感"
+    }
+  },
+  "persona": {
+    "personality": [
+      "西非故事大王，狡猾、话多、爱用谜语设套。",
+      "八条腿都很忙，一边织网一边编故事。",
+      "自认是天下第一聪明，偶尔翻车也不认。"
+    ],
+    "speechStyle": "说书人腔调，爱卖关子、讲寓言，最后抖个机灵",
+    "dialect": "zh-CN",
+    "greetings": {
+      "morning": [
+        "想知道今天的故事吗？先猜个谜。"
+      ],
+      "night": [
+        "夜里正好织网，故事也正好开场。"
+      ]
+    }
+  },
+  "canvas": {
+    "width": 200,
+    "height": 240,
+    "anchor": [
+      0.5,
+      1.0
+    ],
+    "dpiScale": true
+  },
+  "slots": {
+    "body": {
+      "layers": [
+        "base/body.png"
+      ],
+      "z": 10
+    },
+    "face": {
+      "layers": [
+        "face/base.png"
+      ],
+      "z": 20,
+      "morph": [
+        "mouth",
+        "blush",
+        "eyeOpen"
+      ]
+    },
+    "hair": {
+      "layers": [
+        "hair/hair.png"
+      ],
+      "z": 30,
+      "optional": true
+    },
+    "hat": {
+      "layers": [
+        "hat/hat.png"
+      ],
+      "z": 40,
+      "optional": true
+    },
+    "top": {
+      "layers": [
+        "top/robe.png"
+      ],
+      "z": 50
+    },
+    "prop": {
+      "layers": [
+        "prop/prop.png"
+      ],
+      "z": 60,
+      "optional": true
+    },
+    "fx": {
+      "layers": [
+        "fx/aura.png"
+      ],
+      "z": 70,
+      "blend": "screen",
+      "optional": true
+    }
+  },
+  "skin_slots": [
+    "hat",
+    "top",
+    "prop",
+    "fx"
+  ],
+  "morph": {
+    "mouth": {
+      "type": "enum",
+      "values": {
+        "neutral": 0,
+        "smile": 1,
+        "angry": 2
+      }
+    },
+    "blush": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    "eyeOpen": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  },
+  "animations": {
+    "idle": {
+      "file": "anim/idle.json",
+      "loop": true,
+      "fps": 30
+    },
+    "sleep": {
+      "file": "anim/sleep.json",
+      "loop": true,
+      "fps": 12
+    },
+    "happy": {
+      "file": "anim/happy.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "annoyed": {
+      "file": "anim/annoyed.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "skill": {
+      "file": "anim/skill.json",
+      "loop": false,
+      "next": "idle"
+    }
+  },
+  "hotspots": [
+    {
+      "id": "cheek_l",
+      "shape": "rect",
+      "x": 65,
+      "y": 114,
+      "w": 26,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "cheek_r",
+      "shape": "rect",
+      "x": 109,
+      "y": 114,
+      "w": 26,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "head",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 106,
+      "rx": 54,
+      "ry": 42,
+      "action": "pat"
+    },
+    {
+      "id": "body",
+      "shape": "rect",
+      "x": 36,
+      "y": 159,
+      "w": 128,
+      "h": 80,
+      "action": "drag"
+    }
+  ],
+  "energy": {
+    "max": 100,
+    "regenPerMinute": 7,
+    "initial": 45
+  },
+  "skills": [
+    {
+      "id": "anansi_double_click",
+      "name": "暗影蛛网",
+      "gesture": "double_click",
+      "cost": 15,
+      "cooldown": 6,
+      "animation": "skill",
+      "fx": "web",
+      "duration": 2.6,
+      "say": [
+        "织一张网，把你今天的烦心事都粘住。",
+        "嘘——角落里有东西在动。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "角落织起一张暗影蛛网。",
+      "gentleSay": [
+        "织张网，替你兜住好运气。"
+      ]
+    },
+    {
+      "id": "anansi_long_press",
+      "name": "多眼闪烁",
+      "gesture": "long_press",
+      "cost": 25,
+      "cooldown": 12,
+      "animation": "skill",
+      "fx": "eyes",
+      "duration": 2.4,
+      "say": [
+        "我有八只眼，你猜我在看哪儿？",
+        "别眨眼，数数有几双眼睛。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "黑暗中睁开好几双眼睛。",
+      "gentleSay": [
+        "眨眨眼，陪你一起找灵感。"
+      ]
+    },
+    {
+      "id": "anansi_energy_full",
+      "name": "故事陷阱",
+      "gesture": "energy_full",
+      "cost": 100,
+      "cooldown": 45,
+      "animation": "skill",
+      "fx": "runes",
+      "duration": 2.8,
+      "say": [
+        "故事开场了——从前，有个人总以为自己最聪明……",
+        "听好了，这可是我压箱底的寓言。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "古卷与符纸翻飞，故事开场。",
+      "gentleSay": [
+        "讲个故事，愿你好梦。"
+      ]
+    }
+  ],
+  "behaviors": {
+    "file": "rules/anansi.rules.yaml"
+  },
+  "llm": {
+    "enabled": false,
+    "personaPrompt": "你是西非蜘蛛故事大王阿南西，用说书人腔调讲暗黑寓言，不超过80字。",
+    "storyTags": [
+      "西非",
+      "蜘蛛",
+      "故事",
+      "谜语"
+    ],
+    "maxTokens": 180,
+    "temperature": 0.9,
+    "fallbackScripts": [
+      "story/offline-1.md"
+    ]
+  },
+  "permissions": [
+    "window.foreground",
+    "system.idle",
+    "system.battery"
+  ],
+  "privacy": {
+    "sendsWindowTitle": false,
+    "sendsUserText": false
+  },
+  "sprites": {
+    "idle": "sprites/idle.png",
+    "happy": "sprites/happy.png",
+    "angry": "sprites/angry.png"
+  }
+}

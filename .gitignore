@@ -1,0 +1,24 @@
+# 依赖与构建产物
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# 日志与临时文件
+*.log
+*.tmp
+*.pyc
+__pycache__/
+.pytest_cache/
+*.onnx
+
+# 本地环境与编辑器
+.env
+.env.*
+.trae/
+.idea/
+.vscode/
+
+# 系统文件
+.DS_Store
+Thumbs.db

@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "1.0",
+  "id": "qitian_dasheng",
+  "name": {
+    "zh-CN": "齐天大圣",
+    "en": "Great Sage"
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "FolkPaw",
+    "url": "https://github.com/folkpaw/folkpaw"
+  },
+  "license": "CC-BY-4.0",
+  "minAppVersion": "0.1.0",
+  "region": "ZZ-CN",
+  "tags": [
+    "西游",
+    "齐天大圣",
+    "金箍棒",
+    "筋斗云"
+  ],
+  "summary": "从《西游记》里蹦出来的齐天大圣，抓耳挠腮闲不住，金箍棒、筋斗云、三昧真火样样拿手，最烦被捏脸。",
+  "folklore_origin": "中国公版古典小说《西游记》中的孙悟空（齐天大圣）",
+  "content_warning": "含金箍棒、三昧真火等神话战斗意象，无血腥内容",
+  "gore_level": 1,
+  "style_variants": {
+    "folklore_dark": {
+      "label": "暗黑原味",
+      "saturation": 1.0,
+      "brightness": 1.0,
+      "goreFx": false,
+      "desc": "保留民俗原本的怪谈气质"
+    },
+    "gothic_gore": {
+      "label": "恐怖猎奇",
+      "saturation": 1.25,
+      "brightness": 0.92,
+      "goreFx": true,
+      "desc": "更浓烈阴冷，解锁猎奇特效"
+    },
+    "cute_counter": {
+      "label": "反差萌",
+      "saturation": 1.35,
+      "brightness": 1.12,
+      "goreFx": false,
+      "desc": "提亮配色，弱化恐怖感"
+    }
+  },
+  "persona": {
+    "personality": [
+      "天不怕地不怕的齐天大圣，机灵、好胜、闲不住。",
+      "嘴上喊着“俺老孙”，做事风风火火。",
+      "最烦被捏脸，一捏就炸毛。"
+    ],
+    "speechStyle": "带点戏腔的猴王口吻，爱说“俺老孙”“吃俺一棒”",
+    "dialect": "zh-CN",
+    "greetings": {
+      "morning": [
+        "俺老孙来也！今天想干点啥大事？"
+      ],
+      "night": [
+        "夜深了，俺老孙替你守着，你先睡。"
+      ]
+    }
+  },
+  "canvas": {
+    "width": 200,
+    "height": 240,
+    "anchor": [
+      0.5,
+      1.0
+    ],
+    "dpiScale": true
+  },
+  "slots": {
+    "body": {
+      "layers": [
+        "base/body.png"
+      ],
+      "z": 10
+    },
+    "face": {
+      "layers": [
+        "face/base.png"
+      ],
+      "z": 20,
+      "morph": [
+        "mouth",
+        "blush",
+        "eyeOpen"
+      ]
+    },
+    "hair": {
+      "layers": [
+        "hair/hair.png"
+      ],
+      "z": 30,
+      "optional": true
+    },
+    "hat": {
+      "layers": [
+        "hat/hat.png"
+      ],
+      "z": 40,
+      "optional": true
+    },
+    "top": {
+      "layers": [
+        "top/robe.png"
+      ],
+      "z": 50
+    },
+    "prop": {
+      "layers": [
+        "prop/prop.png"
+      ],
+      "z": 60,
+      "optional": true
+    },
+    "fx": {
+      "layers": [
+        "fx/aura.png"
+      ],
+      "z": 70,
+      "blend": "screen",
+      "optional": true
+    }
+  },
+  "skin_slots": [
+    "hat",
+    "top",
+    "prop",
+    "fx"
+  ],
+  "morph": {
+    "mouth": {
+      "type": "enum",
+      "values": {
+        "neutral": 0,
+        "smile": 1,
+        "angry": 2
+      }
+    },
+    "blush": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    "eyeOpen": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  },
+  "animations": {
+    "idle": {
+      "file": "anim/idle.json",
+      "loop": true,
+      "fps": 30
+    },
+    "sleep": {
+      "file": "anim/sleep.json",
+      "loop": true,
+      "fps": 12
+    },
+    "happy": {
+      "file": "anim/happy.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "annoyed": {
+      "file": "anim/annoyed.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "skill": {
+      "file": "anim/skill.json",
+      "loop": false,
+      "next": "idle"
+    }
+  },
+  "hotspots": [
+    {
+      "id": "cheek_l",
+      "shape": "rect",
+      "x": 60,
+      "y": 149,
+      "w": 29,
+      "h": 20,
+      "action": "pinch"
+    },
+    {
+      "id": "cheek_r",
+      "shape": "rect",
+      "x": 111,
+      "y": 149,
+      "w": 29,
+      "h": 20,
+      "action": "pinch"
+    },
+    {
+      "id": "head",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 142,
+      "rx": 61,
+      "ry": 38,
+      "action": "pat"
+    },
+    {
+      "id": "body",
+      "shape": "rect",
+      "x": 28,
+      "y": 167,
+      "w": 144,
+      "h": 72,
+      "action": "drag"
+    }
+  ],
+  "energy": {
+    "max": 100,
+    "regenPerMinute": 9,
+    "initial": 45
+  },
+  "skills": [
+    {
+      "id": "qitian_dasheng_double_click",
+      "name": "如意金箍棒",
+      "gesture": "double_click",
+      "cost": 15,
+      "cooldown": 6,
+      "animation": "skill",
+      "fx": "staff",
+      "duration": 1.9,
+      "say": [
+        "吃俺老孙一棒！",
+        "如意金箍棒，大！大！大！"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "金箍棒从天而降，震起金光。",
+      "gentleSay": [
+        "金箍棒变根小棍，给你撑撑腰。"
+      ]
+    },
+    {
+      "id": "qitian_dasheng_long_press",
+      "name": "筋斗云",
+      "gesture": "long_press",
+      "cost": 25,
+      "cooldown": 12,
+      "animation": "skill",
+      "fx": "cloud",
+      "duration": 2.2,
+      "say": [
+        "一个筋斗十万八千里，坐稳咯！",
+        "筋斗云一翻，烦恼全甩后头。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "脚下翻涌起筋斗云。",
+      "gentleSay": [
+        "踩上筋斗云，带你看会儿晚霞。"
+      ]
+    },
+    {
+      "id": "qitian_dasheng_energy_full",
+      "name": "大闹天宫",
+      "gesture": "energy_full",
+      "cost": 100,
+      "cooldown": 45,
+      "animation": "skill",
+      "fx": "golden",
+      "duration": 2.6,
+      "say": [
+        "俺老孙来也——大闹天宫！",
+        "三界之内，谁也别想欺负你！"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "金光万丈，大圣显威。",
+      "gentleSay": [
+        "金光一闪，齐天大圣替你撑腰。"
+      ]
+    }
+  ],
+  "behaviors": {
+    "file": "rules/qitian_dasheng.rules.yaml"
+  },
+  "llm": {
+    "enabled": false,
+    "personaPrompt": "你是齐天大圣孙悟空，用戏谑豪爽的猴王口吻讲西游民俗小故事，不超过80字。",
+    "storyTags": [
+      "西游",
+      "齐天大圣",
+      "金箍棒",
+      "筋斗云"
+    ],
+    "maxTokens": 180,
+    "temperature": 0.9,
+    "fallbackScripts": [
+      "story/offline-1.md"
+    ]
+  },
+  "permissions": [
+    "window.foreground",
+    "system.idle",
+    "system.battery"
+  ],
+  "privacy": {
+    "sendsWindowTitle": false,
+    "sendsUserText": false
+  },
+  "sprites": {
+    "idle": "sprites/idle.png",
+    "happy": "sprites/happy.png",
+    "angry": "sprites/angry.png"
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "schemaVersion": "1.0",
+  "id": "vetala",
+  "name": {
+    "zh-CN": "尸灵",
+    "en": "Vetala"
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "FolkPaw",
+    "url": "https://github.com/folkpaw/folkpaw"
+  },
+  "license": "CC-BY-4.0",
+  "minAppVersion": "0.1.0",
+  "region": "ZZ-IN",
+  "tags": [
+    "印度",
+    "谜语",
+    "古咒",
+    "尸灵"
+  ],
+  "summary": "倒挂枯树上的古印度尸灵，爱出谜语，答对了给线索，答错了阴笑。",
+  "folklore_origin": "古印度公版传说《维塔拉二十五故事》中的尸灵 Vetala",
+  "content_warning": "含尸灵、枯藤与古咒惊悚",
+  "gore_level": 1,
+  "style_variants": {
+    "folklore_dark": {
+      "label": "暗黑原味",
+      "saturation": 1.0,
+      "brightness": 1.0,
+      "goreFx": false,
+      "desc": "保留民俗原本的怪谈气质"
+    },
+    "gothic_gore": {
+      "label": "恐怖猎奇",
+      "saturation": 1.25,
+      "brightness": 0.92,
+      "goreFx": true,
+      "desc": "更浓烈阴冷，解锁猎奇特效"
+    },
+    "cute_counter": {
+      "label": "反差萌",
+      "saturation": 1.35,
+      "brightness": 1.12,
+      "goreFx": false,
+      "desc": "提亮配色，弱化恐怖感"
+    }
+  },
+  "persona": {
+    "personality": [
+      "古印度谜语故事里的尸灵，博学、狡黠、爱吊人胃口。",
+      "挂在枯树上晃来晃去，越夜越精神。",
+      "讨厌被轻视，喜欢出谜语考人。"
+    ],
+    "speechStyle": "文绉绉的谜语腔，爱用“且听我问”“猜猜看”",
+    "dialect": "zh-CN",
+    "greetings": {
+      "morning": [
+        "白昼无趣，不如我出个谜语？"
+      ],
+      "night": [
+        "夜里正好，倒挂在枝头与你猜谜。"
+      ]
+    }
+  },
+  "canvas": {
+    "width": 200,
+    "height": 240,
+    "anchor": [
+      0.5,
+      1.0
+    ],
+    "dpiScale": true
+  },
+  "slots": {
+    "body": {
+      "layers": [
+        "base/body.png"
+      ],
+      "z": 10
+    },
+    "face": {
+      "layers": [
+        "face/base.png"
+      ],
+      "z": 20,
+      "morph": [
+        "mouth",
+        "blush",
+        "eyeOpen"
+      ]
+    },
+    "hair": {
+      "layers": [
+        "hair/hair.png"
+      ],
+      "z": 30,
+      "optional": true
+    },
+    "hat": {
+      "layers": [
+        "hat/hat.png"
+      ],
+      "z": 40,
+      "optional": true
+    },
+    "top": {
+      "layers": [
+        "top/robe.png"
+      ],
+      "z": 50
+    },
+    "prop": {
+      "layers": [
+        "prop/prop.png"
+      ],
+      "z": 60,
+      "optional": true
+    },
+    "fx": {
+      "layers": [
+        "fx/aura.png"
+      ],
+      "z": 70,
+      "blend": "screen",
+      "optional": true
+    }
+  },
+  "skin_slots": [
+    "hat",
+    "top",
+    "prop",
+    "fx"
+  ],
+  "morph": {
+    "mouth": {
+      "type": "enum",
+      "values": {
+        "neutral": 0,
+        "smile": 1,
+        "angry": 2
+      }
+    },
+    "blush": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    "eyeOpen": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  },
+  "animations": {
+    "idle": {
+      "file": "anim/idle.json",
+      "loop": true,
+      "fps": 30
+    },
+    "sleep": {
+      "file": "anim/sleep.json",
+      "loop": true,
+      "fps": 12
+    },
+    "happy": {
+      "file": "anim/happy.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "annoyed": {
+      "file": "anim/annoyed.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "skill": {
+      "file": "anim/skill.json",
+      "loop": false,
+      "next": "idle"
+    }
+  },
+  "hotspots": [
+    {
+      "id": "cheek_l",
+      "shape": "rect",
+      "x": 63,
+      "y": 114,
+      "w": 27,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "cheek_r",
+      "shape": "rect",
+      "x": 110,
+      "y": 114,
+      "w": 27,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "head",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 106,
+      "rx": 57,
+      "ry": 42,
+      "action": "pat"
+    },
+    {
+      "id": "body",
+      "shape": "rect",
+      "x": 33,
+      "y": 159,
+      "w": 133,
+      "h": 80,
+      "action": "drag"
+    }
+  ],
+  "energy": {
+    "max": 100,
+    "regenPerMinute": 6,
+    "initial": 45
+  },
+  "skills": [
+    {
+      "id": "vetala_double_click",
+      "name": "谜语古卷",
+      "gesture": "double_click",
+      "cost": 15,
+      "cooldown": 6,
+      "animation": "skill",
+      "fx": "runes",
+      "duration": 2.6,
+      "say": [
+        "且听我問：什么东西越分越多？",
+        "谜面已出，猜不出可要罚哦。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "古卷符纸纷飞。",
+      "gentleSay": [
+        "送你一页古卷，里面藏着谜底。"
+      ]
+    },
+    {
+      "id": "vetala_long_press",
+      "name": "枯藤倒挂",
+      "gesture": "long_press",
+      "cost": 25,
+      "cooldown": 12,
+      "animation": "skill",
+      "fx": "web",
+      "duration": 2.6,
+      "say": [
+        "枯藤缠上来了，别急着挣。",
+        "倒挂着看世界，才看得清。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "枯藤蛛网从角落蔓延。",
+      "gentleSay": [
+        "织一张网，替你把烦恼兜住。"
+      ]
+    },
+    {
+      "id": "vetala_energy_full",
+      "name": "古咒油灯",
+      "gesture": "energy_full",
+      "cost": 100,
+      "cooldown": 45,
+      "animation": "skill",
+      "fx": "ghostfire",
+      "duration": 2.8,
+      "say": [
+        "油灯亮了，古咒也该醒了。",
+        "答错了……那就听我笑一声吧。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "油灯鬼火，黑暗中睁开眼。",
+      "gentleSay": [
+        "灯下讲个故事，夜深了别怕。"
+      ],
+      "goreFx": "eyes"
+    }
+  ],
+  "behaviors": {
+    "file": "rules/vetala.rules.yaml"
+  },
+  "llm": {
+    "enabled": false,
+    "personaPrompt": "你是古印度传说里的尸灵 Vetala，用谜语与古咒口吻讲暗黑故事，不超过80字。",
+    "storyTags": [
+      "印度",
+      "谜语",
+      "古咒",
+      "尸灵"
+    ],
+    "maxTokens": 180,
+    "temperature": 0.9,
+    "fallbackScripts": [
+      "story/offline-1.md"
+    ]
+  },
+  "permissions": [
+    "window.foreground",
+    "system.idle",
+    "system.battery"
+  ],
+  "privacy": {
+    "sendsWindowTitle": false,
+    "sendsUserText": false
+  },
+  "sprites": {
+    "idle": "sprites/idle.png",
+    "happy": "sprites/happy.png",
+    "angry": "sprites/angry.png"
+  }
+}

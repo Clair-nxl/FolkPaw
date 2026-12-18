@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    // 目标语法：现代浏览器 / WebView2 都支持 ES2022
+    "target": "ES2022",
+    // 使用 ESM 模块，交给 Vite 打包
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    // DOM + DOM.Iterable 用于 canvas / pointer 事件等类型
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    // 严格模式全开，不允许 any 兜底
+    "strict": true,
+    "noImplicitAny": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    // 索引访问必须判空，避免 manifest 数据越界取值
+    "noUncheckedIndexedAccess": true,
+    // 每个文件独立编译，配合 Vite 的 esbuild 转译
+    "isolatedModules": true,
+    // 跳过第三方库的 d.ts 检查，加快编译
+    "skipLibCheck": true,
+    // 只做类型检查，产物交给 Vite
+    "noEmit": true,
+    // 注入 Vite 的 import.meta.env 类型
+    "types": ["vite/client"]
+  },
+  // 只检查前端源码与 Vite 配置
+  "include": ["src", "vite.config.ts"]
+}

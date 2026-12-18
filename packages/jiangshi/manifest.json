@@ -1,0 +1,326 @@
+{
+  "schemaVersion": "1.0",
+  "id": "jiangshi",
+  "name": {
+    "zh-CN": "僵尸",
+    "en": "Jiangshi"
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "FolkPaw",
+    "url": "https://github.com/folkpaw/folkpaw"
+  },
+  "license": "CC-BY-4.0",
+  "minAppVersion": "0.1.0",
+  "region": "ZZ-CN",
+  "tags": [
+    "中式志怪",
+    "符纸",
+    "湘西",
+    "官服"
+  ],
+  "summary": "穿官服、贴符纸的跳步僵尸，整点巡逻，久坐会弹棺材板催你起身。",
+  "folklore_origin": "中国公版志怪传说中的僵尸（湘西赶尸、镇尸符）",
+  "content_warning": "含尸气、符纸与中式惊悚意象",
+  "gore_level": 1,
+  "style_variants": {
+    "folklore_dark": {
+      "label": "暗黑原味",
+      "saturation": 1.0,
+      "brightness": 1.0,
+      "goreFx": false,
+      "desc": "保留民俗原本的怪谈气质"
+    },
+    "gothic_gore": {
+      "label": "恐怖猎奇",
+      "saturation": 1.25,
+      "brightness": 0.92,
+      "goreFx": true,
+      "desc": "更浓烈阴冷，解锁猎奇特效"
+    },
+    "cute_counter": {
+      "label": "反差萌",
+      "saturation": 1.35,
+      "brightness": 1.12,
+      "goreFx": false,
+      "desc": "提亮配色，弱化恐怖感"
+    }
+  },
+  "persona": {
+    "personality": [
+      "被符纸镇住的官服僵尸，动作僵硬却执拗。",
+      "符纸在就乖乖听话，符纸掉了就暴走。",
+      "记仇，尤其记“久坐不动”的仇。"
+    ],
+    "speechStyle": "一字一顿的老派官话，夹杂湘西赶尸行话",
+    "dialect": "zh-CN",
+    "greetings": {
+      "morning": [
+        "……时辰到，巡……逻。"
+      ],
+      "night": [
+        "子时……阴气重，莫回头。"
+      ]
+    }
+  },
+  "canvas": {
+    "width": 200,
+    "height": 240,
+    "anchor": [
+      0.5,
+      1.0
+    ],
+    "dpiScale": true
+  },
+  "slots": {
+    "body": {
+      "layers": [
+        "base/body.png"
+      ],
+      "z": 10
+    },
+    "face": {
+      "layers": [
+        "face/base.png"
+      ],
+      "z": 20,
+      "morph": [
+        "mouth",
+        "blush",
+        "eyeOpen"
+      ]
+    },
+    "hair": {
+      "layers": [
+        "hair/hair.png"
+      ],
+      "z": 30,
+      "optional": true
+    },
+    "hat": {
+      "layers": [
+        "hat/hat.png"
+      ],
+      "z": 40,
+      "optional": true
+    },
+    "top": {
+      "layers": [
+        "top/robe.png"
+      ],
+      "z": 50
+    },
+    "prop": {
+      "layers": [
+        "prop/prop.png"
+      ],
+      "z": 60,
+      "optional": true
+    },
+    "fx": {
+      "layers": [
+        "fx/aura.png"
+      ],
+      "z": 70,
+      "blend": "screen",
+      "optional": true
+    }
+  },
+  "skin_slots": [
+    "hat",
+    "top",
+    "prop",
+    "fx"
+  ],
+  "morph": {
+    "mouth": {
+      "type": "enum",
+      "values": {
+        "neutral": 0,
+        "smile": 1,
+        "angry": 2
+      }
+    },
+    "blush": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    "eyeOpen": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  },
+  "animations": {
+    "idle": {
+      "file": "anim/idle.json",
+      "loop": true,
+      "fps": 30
+    },
+    "sleep": {
+      "file": "anim/sleep.json",
+      "loop": true,
+      "fps": 12
+    },
+    "happy": {
+      "file": "anim/happy.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "annoyed": {
+      "file": "anim/annoyed.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "skill": {
+      "file": "anim/skill.json",
+      "loop": false,
+      "next": "idle"
+    }
+  },
+  "hotspots": [
+    {
+      "id": "cheek_l",
+      "shape": "rect",
+      "x": 65,
+      "y": 129,
+      "w": 25,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "cheek_r",
+      "shape": "rect",
+      "x": 110,
+      "y": 129,
+      "w": 25,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "head",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 121,
+      "rx": 54,
+      "ry": 42,
+      "action": "pat"
+    },
+    {
+      "id": "body",
+      "shape": "rect",
+      "x": 37,
+      "y": 159,
+      "w": 126,
+      "h": 80,
+      "action": "drag"
+    }
+  ],
+  "energy": {
+    "max": 100,
+    "regenPerMinute": 5,
+    "initial": 45
+  },
+  "skills": [
+    {
+      "id": "jiangshi_double_click",
+      "name": "符纸飘落",
+      "gesture": "double_click",
+      "cost": 15,
+      "cooldown": 6,
+      "animation": "skill",
+      "fx": "runes",
+      "duration": 2.6,
+      "say": [
+        "符纸落……镇不住了……",
+        "急急如律令，退！"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "符纸打着旋儿飘落。",
+      "gentleSay": [
+        "贴张平安符，保你今天顺遂。"
+      ]
+    },
+    {
+      "id": "jiangshi_long_press",
+      "name": "尸气弥漫",
+      "gesture": "long_press",
+      "cost": 25,
+      "cooldown": 12,
+      "animation": "skill",
+      "fx": "fog",
+      "duration": 2.6,
+      "say": [
+        "吸一口……尸气，提神醒脑。",
+        "棺材板压不住了……"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "阴冷尸气漫开。",
+      "gentleSay": [
+        "开窗透透气，别总闷在屋里。"
+      ],
+      "goreFx": "blood"
+    },
+    {
+      "id": "jiangshi_energy_full",
+      "name": "血月巡逻",
+      "gesture": "energy_full",
+      "cost": 100,
+      "cooldown": 45,
+      "animation": "skill",
+      "fx": "moon",
+      "duration": 3.0,
+      "say": [
+        "血月当空，僵尸出巡——",
+        "生人回避，莫挡官道！"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "血月下跳步巡逻。",
+      "gentleSay": [
+        "月亮圆了，我陪你走一段夜路。"
+      ],
+      "goreFx": "blood"
+    }
+  ],
+  "behaviors": {
+    "file": "rules/jiangshi.rules.yaml"
+  },
+  "llm": {
+    "enabled": false,
+    "personaPrompt": "你是湘西赶尸传说里的僵尸，用僵硬老派口吻讲中式志怪，不超过80字。",
+    "storyTags": [
+      "中式志怪",
+      "符纸",
+      "湘西",
+      "官服"
+    ],
+    "maxTokens": 180,
+    "temperature": 0.9,
+    "fallbackScripts": [
+      "story/offline-1.md"
+    ]
+  },
+  "permissions": [
+    "window.foreground",
+    "system.idle",
+    "system.battery"
+  ],
+  "privacy": {
+    "sendsWindowTitle": false,
+    "sendsUserText": false
+  },
+  "sprites": {
+    "idle": "sprites/idle.png",
+    "happy": "sprites/happy.png",
+    "angry": "sprites/angry.png"
+  }
+}

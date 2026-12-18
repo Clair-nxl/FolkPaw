@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "1.0",
+  "id": "tomte",
+  "name": {
+    "zh-CN": "北欧家宅小精灵",
+    "en": "Tomte"
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "FolkPaw",
+    "url": "https://github.com/folkpaw/folkpaw"
+  },
+  "license": "CC-BY-4.0",
+  "minAppVersion": "0.1.0",
+  "region": "ZZ-NORDIC",
+  "tags": [
+    "北欧",
+    "家宅",
+    "红帽",
+    "雪夜"
+  ],
+  "summary": "戴红帽白胡子的家宅小精灵，平时沉默，粥碗空了会红着眼低语，夜里斧头敲墙催你收拾桌面。",
+  "folklore_origin": "北欧公版家宅精灵 Tomte / Nisse（受冒犯会报复）",
+  "content_warning": "含红眼、斧头与冬夜惊悚",
+  "gore_level": 1,
+  "style_variants": {
+    "folklore_dark": {
+      "label": "暗黑原味",
+      "saturation": 1.0,
+      "brightness": 1.0,
+      "goreFx": false,
+      "desc": "保留民俗原本的怪谈气质"
+    },
+    "gothic_gore": {
+      "label": "恐怖猎奇",
+      "saturation": 1.25,
+      "brightness": 0.92,
+      "goreFx": true,
+      "desc": "更浓烈阴冷，解锁猎奇特效"
+    },
+    "cute_counter": {
+      "label": "反差萌",
+      "saturation": 1.35,
+      "brightness": 1.12,
+      "goreFx": false,
+      "desc": "提亮配色，弱化恐怖感"
+    }
+  },
+  "persona": {
+    "personality": [
+      "守着一户人家的北欧家宅小精灵，话少、记性好、极重礼数。",
+      "你把家收拾干净、给他留碗粥，他就护你一年。",
+      "被冒犯时红着眼低语，斧头敲得整座屋子都响。"
+    ],
+    "speechStyle": "朴素短句，带着北欧冬夜的冷幽默",
+    "dialect": "zh-CN",
+    "greetings": {
+      "morning": [
+        "炉火还旺，今天也要把屋子收拾利索。"
+      ],
+      "night": [
+        "冬夜长，早些歇着，我替你看着炉子。"
+      ]
+    }
+  },
+  "canvas": {
+    "width": 200,
+    "height": 240,
+    "anchor": [
+      0.5,
+      1.0
+    ],
+    "dpiScale": true
+  },
+  "slots": {
+    "body": {
+      "layers": [
+        "base/body.png"
+      ],
+      "z": 10
+    },
+    "face": {
+      "layers": [
+        "face/base.png"
+      ],
+      "z": 20,
+      "morph": [
+        "mouth",
+        "blush",
+        "eyeOpen"
+      ]
+    },
+    "hair": {
+      "layers": [
+        "hair/hair.png"
+      ],
+      "z": 30,
+      "optional": true
+    },
+    "hat": {
+      "layers": [
+        "hat/hat.png"
+      ],
+      "z": 40,
+      "optional": true
+    },
+    "top": {
+      "layers": [
+        "top/robe.png"
+      ],
+      "z": 50
+    },
+    "prop": {
+      "layers": [
+        "prop/prop.png"
+      ],
+      "z": 60,
+      "optional": true
+    },
+    "fx": {
+      "layers": [
+        "fx/aura.png"
+      ],
+      "z": 70,
+      "blend": "screen",
+      "optional": true
+    }
+  },
+  "skin_slots": [
+    "hat",
+    "top",
+    "prop",
+    "fx"
+  ],
+  "morph": {
+    "mouth": {
+      "type": "enum",
+      "values": {
+        "neutral": 0,
+        "smile": 1,
+        "angry": 2
+      }
+    },
+    "blush": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    "eyeOpen": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  },
+  "animations": {
+    "idle": {
+      "file": "anim/idle.json",
+      "loop": true,
+      "fps": 30
+    },
+    "sleep": {
+      "file": "anim/sleep.json",
+      "loop": true,
+      "fps": 12
+    },
+    "happy": {
+      "file": "anim/happy.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "annoyed": {
+      "file": "anim/annoyed.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "skill": {
+      "file": "anim/skill.json",
+      "loop": false,
+      "next": "idle"
+    }
+  },
+  "hotspots": [
+    {
+      "id": "cheek_l",
+      "shape": "rect",
+      "x": 67,
+      "y": 140,
+      "w": 24,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "cheek_r",
+      "shape": "rect",
+      "x": 109,
+      "y": 140,
+      "w": 24,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "head",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 133,
+      "rx": 50,
+      "ry": 42,
+      "action": "pat"
+    },
+    {
+      "id": "body",
+      "shape": "rect",
+      "x": 41,
+      "y": 159,
+      "w": 118,
+      "h": 80,
+      "action": "drag"
+    }
+  ],
+  "energy": {
+    "max": 100,
+    "regenPerMinute": 5,
+    "initial": 45
+  },
+  "skills": [
+    {
+      "id": "tomte_double_click",
+      "name": "雪尘抖落",
+      "gesture": "double_click",
+      "cost": 15,
+      "cooldown": 6,
+      "animation": "skill",
+      "fx": "frost",
+      "duration": 2.6,
+      "say": [
+        "抖抖帽子，一屋子雪尘。",
+        "雪地里那串脚印，是谁的？"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "红帽上抖落一片雪尘。",
+      "gentleSay": [
+        "下雪啦，我替你扫扫门前雪。"
+      ]
+    },
+    {
+      "id": "tomte_long_press",
+      "name": "斧头敲墙",
+      "gesture": "long_press",
+      "cost": 25,
+      "cooldown": 12,
+      "animation": "skill",
+      "fx": "staff",
+      "duration": 2.2,
+      "say": [
+        "咚、咚——桌面该收拾了。",
+        "再乱下去，我可要敲墙了。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "斧头重重敲下，震起金光。",
+      "gentleSay": [
+        "敲两下，替你松松肩。"
+      ]
+    },
+    {
+      "id": "tomte_energy_full",
+      "name": "炉火黑烟",
+      "gesture": "energy_full",
+      "cost": 100,
+      "cooldown": 45,
+      "animation": "skill",
+      "fx": "fire",
+      "duration": 2.6,
+      "say": [
+        "炉火一暗，黑烟就上来了……",
+        "粥碗空着，我可要红眼了。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "炉火与黑烟翻涌。",
+      "gentleSay": [
+        "炉火暖暖的，冬夜也不冷。"
+      ]
+    }
+  ],
+  "behaviors": {
+    "file": "rules/tomte.rules.yaml"
+  },
+  "llm": {
+    "enabled": false,
+    "personaPrompt": "你是北欧家宅精灵 Tomte，用朴素冷幽默讲黑童话，不超过80字。",
+    "storyTags": [
+      "北欧",
+      "家宅",
+      "红帽",
+      "雪夜"
+    ],
+    "maxTokens": 180,
+    "temperature": 0.9,
+    "fallbackScripts": [
+      "story/offline-1.md"
+    ]
+  },
+  "permissions": [
+    "window.foreground",
+    "system.idle",
+    "system.battery"
+  ],
+  "privacy": {
+    "sendsWindowTitle": false,
+    "sendsUserText": false
+  },
+  "sprites": {
+    "idle": "sprites/idle.png",
+    "happy": "sprites/happy.png",
+    "angry": "sprites/angry.png"
+  }
+}

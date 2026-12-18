@@ -1,0 +1,25 @@
+schema: 1
+petId: demo_live2d
+
+rules:
+  - id: pinch_react
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - fx: sparkle
+      - say: "别捏了，再捏我要生气了！"
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+  - id: work_peek
+    when:
+      all:
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "chrome.exe", "msedge.exe"]
+        - pet.state: idle
+    do:
+      - anim: happy
+      - say: "工作辛苦啦，记得喝水休息。"
+    weight: 0.35
+    cooldown: 30m
+    chance: 0.3
+    requiresPermission: window.foreground

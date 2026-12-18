@@ -1,0 +1,53 @@
+schema: 1
+petId: vampire
+
+intents:
+  rest:      { interrupt: soft }
+  celebrate: { interrupt: hard }
+  talk:      { interrupt: soft }
+
+rules:
+  - id: night_active
+    when:
+      all:
+        - time: "20:00-04:00"
+        - pet.state: idle
+    do:
+      - anim: happy
+      - fx: bats
+      - say: "夜来了，蝙蝠都醒了。"
+    weight: 0.8
+    cooldown: 30m
+  - id: low_battery
+    when:
+      all:
+        - system.on_battery: true
+    do:
+      - anim: happy
+      - fx: bats
+      - say: "电量见底……像极了我渴血时的样子。快充电。"
+    weight: 0.85
+    cooldown: 40m
+  - id: focus_water
+    when:
+      all:
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "pycharm64.exe", "devenv.exe", "winword.exe", "EXCEL.EXE", "wps.exe", "chrome.exe", "msedge.exe"]
+        - pet.state: idle
+    do:
+      - anim: happy
+      - say: "喝水。别逼我用吸血的方式提醒你。"
+    weight: 0.4
+    cooldown: 30m
+    chance: 0.35
+    requiresPermission: window.foreground
+  - id: pinch_fang
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - fx: bats
+      - say: "别碰我的领口，獠牙可不长眼。"
+      - mood: { anger: "+0.4" }
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+    intent: celebrate

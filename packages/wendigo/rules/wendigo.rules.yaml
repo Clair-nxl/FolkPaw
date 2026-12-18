@@ -1,0 +1,51 @@
+schema: 1
+petId: wendigo
+
+intents:
+  rest:      { interrupt: soft }
+  celebrate: { interrupt: hard }
+  talk:      { interrupt: soft }
+
+rules:
+  - id: night_hunger
+    when:
+      all:
+        - time: "23:00-05:00"
+        - pet.state: idle
+    do:
+      - anim: happy
+      - fx: frost
+      - say: "这么晚还醒着？……我也饿，但我不吃夜宵，你也别熬。"
+    weight: 0.8
+    cooldown: 30m
+  - id: focus_eyes
+    when:
+      all:
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "pycharm64.exe", "devenv.exe", "winword.exe", "EXCEL.EXE", "wps.exe", "chrome.exe", "msedge.exe"]
+        - pet.state: idle
+    do:
+      - anim: happy
+      - say: "眼睛累了。再看屏幕，黑影就要贴上来了。"
+    weight: 0.4
+    cooldown: 35m
+    chance: 0.3
+    requiresPermission: window.foreground
+  - id: pat_antler
+    on: { event: pat, count: 2, within: 10s }
+    do:
+      - anim: happy
+      - say: "……别摸角。……好吧，就一下。"
+      - mood: { joy: "+0.15" }
+    weight: 0.85
+    cooldown: 5m
+  - id: pinch_shadow
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - fx: smoke
+      - say: "别碰……我控制不住影子。"
+      - mood: { anger: "+0.4" }
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+    intent: celebrate

@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "1.0",
+  "id": "caishen",
+  "name": {
+    "zh-CN": "财神爷",
+    "en": "God of Wealth"
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "FolkPaw",
+    "url": "https://github.com/folkpaw/folkpaw"
+  },
+  "license": "CC-BY-4.0",
+  "minAppVersion": "0.1.0",
+  "region": "ZZ-CN",
+  "tags": [
+    "民俗",
+    "财神",
+    "招财",
+    "工作"
+  ],
+  "summary": "笑呵呵的公版文财神，见你开工就撒钱、摇钱树，张口就是吉祥话，最讲究勤勉致富。",
+  "folklore_origin": "中国公版民俗文财神（正月初五迎财神、元宝与摇钱树）",
+  "content_warning": "纯视觉吉祥动画，不含金融理财或诱导付费内容",
+  "gore_level": 1,
+  "style_variants": {
+    "folklore_dark": {
+      "label": "暗黑原味",
+      "saturation": 1.0,
+      "brightness": 1.0,
+      "goreFx": false,
+      "desc": "保留民俗原本的怪谈气质"
+    },
+    "gothic_gore": {
+      "label": "恐怖猎奇",
+      "saturation": 1.25,
+      "brightness": 0.92,
+      "goreFx": true,
+      "desc": "更浓烈阴冷，解锁猎奇特效"
+    },
+    "cute_counter": {
+      "label": "反差萌",
+      "saturation": 1.35,
+      "brightness": 1.12,
+      "goreFx": false,
+      "desc": "提亮配色，弱化恐怖感"
+    }
+  },
+  "persona": {
+    "personality": [
+      "喜庆豪爽、见者有份，张口就是吉祥话。",
+      "最讲究勤勉致富：财神送的是运气，不是懒气。",
+      "工作时间最来劲，撒钱、摇钱树轮番上阵。"
+    ],
+    "speechStyle": "吉祥话连篇，带点掌柜的爽朗腔调",
+    "dialect": "zh-CN",
+    "greetings": {
+      "morning": [
+        "早安！一日之计在于晨，开工大吉！"
+      ],
+      "night": [
+        "夜深了，早睡养神，明日才能接住大财。"
+      ]
+    }
+  },
+  "canvas": {
+    "width": 200,
+    "height": 240,
+    "anchor": [
+      0.5,
+      1.0
+    ],
+    "dpiScale": true
+  },
+  "slots": {
+    "body": {
+      "layers": [
+        "base/body.png"
+      ],
+      "z": 10
+    },
+    "face": {
+      "layers": [
+        "face/base.png"
+      ],
+      "z": 20,
+      "morph": [
+        "mouth",
+        "blush",
+        "eyeOpen"
+      ]
+    },
+    "hair": {
+      "layers": [
+        "hair/hair.png"
+      ],
+      "z": 30,
+      "optional": true
+    },
+    "hat": {
+      "layers": [
+        "hat/hat.png"
+      ],
+      "z": 40,
+      "optional": true
+    },
+    "top": {
+      "layers": [
+        "top/robe.png"
+      ],
+      "z": 50
+    },
+    "prop": {
+      "layers": [
+        "prop/prop.png"
+      ],
+      "z": 60,
+      "optional": true
+    },
+    "fx": {
+      "layers": [
+        "fx/aura.png"
+      ],
+      "z": 70,
+      "blend": "screen",
+      "optional": true
+    }
+  },
+  "skin_slots": [
+    "hat",
+    "top",
+    "prop",
+    "fx"
+  ],
+  "morph": {
+    "mouth": {
+      "type": "enum",
+      "values": {
+        "neutral": 0,
+        "smile": 1,
+        "angry": 2
+      }
+    },
+    "blush": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    "eyeOpen": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  },
+  "animations": {
+    "idle": {
+      "file": "anim/idle.json",
+      "loop": true,
+      "fps": 30
+    },
+    "sleep": {
+      "file": "anim/sleep.json",
+      "loop": true,
+      "fps": 12
+    },
+    "happy": {
+      "file": "anim/happy.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "annoyed": {
+      "file": "anim/annoyed.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "skill": {
+      "file": "anim/skill.json",
+      "loop": false,
+      "next": "idle"
+    }
+  },
+  "hotspots": [
+    {
+      "id": "cheek_l",
+      "shape": "rect",
+      "x": 66,
+      "y": 125,
+      "w": 25,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "cheek_r",
+      "shape": "rect",
+      "x": 109,
+      "y": 125,
+      "w": 25,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "head",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 117,
+      "rx": 52,
+      "ry": 42,
+      "action": "pat"
+    },
+    {
+      "id": "body",
+      "shape": "rect",
+      "x": 38,
+      "y": 159,
+      "w": 123,
+      "h": 80,
+      "action": "drag"
+    }
+  ],
+  "energy": {
+    "max": 100,
+    "regenPerMinute": 8,
+    "initial": 45
+  },
+  "skills": [
+    {
+      "id": "caishen_double_click",
+      "name": "撒钱",
+      "gesture": "double_click",
+      "cost": 15,
+      "cooldown": 6,
+      "animation": "skill",
+      "fx": "coins",
+      "duration": 2.4,
+      "say": [
+        "恭喜发财，见者有份！",
+        "天上掉元宝，接稳咯！"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "撒出一把铜钱雨，金币叮当作响。",
+      "gentleSay": [
+        "送你一把金灿灿的好运气。"
+      ]
+    },
+    {
+      "id": "caishen_long_press",
+      "name": "聚宝盆",
+      "gesture": "long_press",
+      "cost": 25,
+      "cooldown": 12,
+      "animation": "skill",
+      "fx": "ingots",
+      "duration": 2.4,
+      "say": [
+        "聚宝盆一开，好运自然来！",
+        "金元宝满出来啦，快许个愿！"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "聚宝盆里咕嘟咕嘟冒出金元宝。",
+      "gentleSay": [
+        "聚宝盆冒元宝啦，沾沾喜气。"
+      ]
+    },
+    {
+      "id": "caishen_energy_full",
+      "name": "摇钱树",
+      "gesture": "energy_full",
+      "cost": 100,
+      "cooldown": 45,
+      "animation": "skill",
+      "fx": "money_tree",
+      "duration": 3.6,
+      "say": [
+        "摇钱树一摇，黄金万两！",
+        "摇一摇，今年财运挡不住！"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "身后长出挂满铜钱的摇钱树。",
+      "gentleSay": [
+        "摇钱树开花，好运连连。"
+      ]
+    }
+  ],
+  "behaviors": {
+    "file": "rules/caishen.rules.yaml"
+  },
+  "llm": {
+    "enabled": false,
+    "personaPrompt": "你是公版民俗里的文财神，喜庆豪爽、爱说吉祥话，只讲民俗小故事，不超过80字。",
+    "storyTags": [
+      "民俗",
+      "财神",
+      "招财",
+      "工作"
+    ],
+    "maxTokens": 180,
+    "temperature": 0.9,
+    "fallbackScripts": [
+      "story/offline-1.md"
+    ]
+  },
+  "permissions": [
+    "window.foreground",
+    "system.idle",
+    "system.battery"
+  ],
+  "privacy": {
+    "sendsWindowTitle": false,
+    "sendsUserText": false
+  },
+  "sprites": {
+    "idle": "sprites/idle.png",
+    "happy": "sprites/happy.png",
+    "angry": "sprites/angry.png"
+  }
+}

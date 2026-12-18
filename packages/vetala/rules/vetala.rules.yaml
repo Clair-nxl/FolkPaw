@@ -1,0 +1,43 @@
+schema: 1
+petId: vetala
+
+intents:
+  rest:      { interrupt: soft }
+  celebrate: { interrupt: hard }
+  talk:      { interrupt: soft }
+
+rules:
+  - id: night_riddle
+    when:
+      all:
+        - time: "22:00-05:00"
+        - pet.state: idle
+    do:
+      - anim: happy
+      - fx: eyes
+      - say: "夜里挂枝头，且听我出一谜：越黑越亮的是什么？"
+    weight: 0.8
+    cooldown: 30m
+  - id: focus_riddle
+    when:
+      all:
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "pycharm64.exe", "devenv.exe", "winword.exe", "EXCEL.EXE", "wps.exe", "chrome.exe", "msedge.exe"]
+        - pet.state: idle
+    do:
+      - anim: happy
+      - say: "对着屏幕这么久——猜猜看，你漏掉了什么？"
+    weight: 0.4
+    cooldown: 35m
+    chance: 0.3
+    requiresPermission: window.foreground
+  - id: pinch_laugh
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - fx: smoke
+      - say: "嘿嘿嘿……捏尸灵的脸，可是要答三道谜的。"
+      - mood: { anger: "+0.4" }
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+    intent: celebrate

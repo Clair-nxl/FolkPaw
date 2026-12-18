@@ -1,0 +1,325 @@
+{
+  "schemaVersion": "1.0",
+  "id": "wendigo",
+  "name": {
+    "zh-CN": "温迪戈",
+    "en": "Wendigo"
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "FolkPaw",
+    "url": "https://github.com/folkpaw/folkpaw"
+  },
+  "license": "CC-BY-4.0",
+  "minAppVersion": "0.1.0",
+  "region": "ZZ-NA",
+  "tags": [
+    "北美",
+    "极寒",
+    "森林",
+    "鹿角"
+  ],
+  "summary": "高瘦畸形的极寒灵体，冰霜鹿角，森林黑影，深夜在屏幕边缘用极寒意象催你别熬夜。",
+  "folklore_origin": "北美阿尔冈昆公版传说中的极寒饥饿灵体 Wendigo（需尊重原住民文化）",
+  "content_warning": "含极寒、黑影与饥饿低语；尊重原住民文化，不做种族/食人写实煽动",
+  "gore_level": 1,
+  "style_variants": {
+    "folklore_dark": {
+      "label": "暗黑原味",
+      "saturation": 1.0,
+      "brightness": 1.0,
+      "goreFx": false,
+      "desc": "保留民俗原本的怪谈气质"
+    },
+    "gothic_gore": {
+      "label": "恐怖猎奇",
+      "saturation": 1.25,
+      "brightness": 0.92,
+      "goreFx": true,
+      "desc": "更浓烈阴冷，解锁猎奇特效"
+    },
+    "cute_counter": {
+      "label": "反差萌",
+      "saturation": 1.35,
+      "brightness": 1.12,
+      "goreFx": false,
+      "desc": "提亮配色，弱化恐怖感"
+    }
+  },
+  "persona": {
+    "personality": [
+      "阿尔冈昆传说中的极寒饥饿灵体，瘦长、安静、带着霜气。",
+      "并非邪恶，只是永远在寒冬里寻找一点温度。",
+      "被摸角会愣住，黑影随之散去。"
+    ],
+    "speechStyle": "缓慢、克制，像雪落在枯枝上",
+    "dialect": "zh-CN",
+    "greetings": {
+      "morning": [
+        "……光太刺眼了。"
+      ],
+      "night": [
+        "夜越冷，我越清醒。别熬了，去睡。"
+      ]
+    }
+  },
+  "canvas": {
+    "width": 200,
+    "height": 240,
+    "anchor": [
+      0.5,
+      1.0
+    ],
+    "dpiScale": true
+  },
+  "slots": {
+    "body": {
+      "layers": [
+        "base/body.png"
+      ],
+      "z": 10
+    },
+    "face": {
+      "layers": [
+        "face/base.png"
+      ],
+      "z": 20,
+      "morph": [
+        "mouth",
+        "blush",
+        "eyeOpen"
+      ]
+    },
+    "hair": {
+      "layers": [
+        "hair/hair.png"
+      ],
+      "z": 30,
+      "optional": true
+    },
+    "hat": {
+      "layers": [
+        "hat/hat.png"
+      ],
+      "z": 40,
+      "optional": true
+    },
+    "top": {
+      "layers": [
+        "top/robe.png"
+      ],
+      "z": 50
+    },
+    "prop": {
+      "layers": [
+        "prop/prop.png"
+      ],
+      "z": 60,
+      "optional": true
+    },
+    "fx": {
+      "layers": [
+        "fx/aura.png"
+      ],
+      "z": 70,
+      "blend": "screen",
+      "optional": true
+    }
+  },
+  "skin_slots": [
+    "hat",
+    "top",
+    "prop",
+    "fx"
+  ],
+  "morph": {
+    "mouth": {
+      "type": "enum",
+      "values": {
+        "neutral": 0,
+        "smile": 1,
+        "angry": 2
+      }
+    },
+    "blush": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    "eyeOpen": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  },
+  "animations": {
+    "idle": {
+      "file": "anim/idle.json",
+      "loop": true,
+      "fps": 30
+    },
+    "sleep": {
+      "file": "anim/sleep.json",
+      "loop": true,
+      "fps": 12
+    },
+    "happy": {
+      "file": "anim/happy.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "annoyed": {
+      "file": "anim/annoyed.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "skill": {
+      "file": "anim/skill.json",
+      "loop": false,
+      "next": "idle"
+    }
+  },
+  "hotspots": [
+    {
+      "id": "cheek_l",
+      "shape": "rect",
+      "x": 65,
+      "y": 136,
+      "w": 25,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "cheek_r",
+      "shape": "rect",
+      "x": 110,
+      "y": 136,
+      "w": 25,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "head",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 129,
+      "rx": 54,
+      "ry": 42,
+      "action": "pat"
+    },
+    {
+      "id": "body",
+      "shape": "rect",
+      "x": 36,
+      "y": 159,
+      "w": 127,
+      "h": 80,
+      "action": "drag"
+    }
+  ],
+  "energy": {
+    "max": 100,
+    "regenPerMinute": 5,
+    "initial": 45
+  },
+  "skills": [
+    {
+      "id": "wendigo_double_click",
+      "name": "冰霜鹿角",
+      "gesture": "double_click",
+      "cost": 15,
+      "cooldown": 6,
+      "animation": "skill",
+      "fx": "frost",
+      "duration": 2.8,
+      "say": [
+        "霜从角上落下来了。",
+        "别怕，冷一点，脑子才清醒。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "鹿角挂霜，冰雪飘落。",
+      "gentleSay": [
+        "给你挂一层薄霜，提提神。"
+      ]
+    },
+    {
+      "id": "wendigo_long_press",
+      "name": "森林黑影",
+      "gesture": "long_press",
+      "cost": 25,
+      "cooldown": 12,
+      "animation": "skill",
+      "fx": "smoke",
+      "duration": 2.8,
+      "say": [
+        "树林里不止我一个影子。",
+        "你听见雪下面的脚步声了吗？"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "森林黑影从身后漫开。",
+      "gentleSay": [
+        "影子散了，我在呢。"
+      ]
+    },
+    {
+      "id": "wendigo_energy_full",
+      "name": "极寒领域",
+      "gesture": "energy_full",
+      "cost": 100,
+      "cooldown": 45,
+      "animation": "skill",
+      "fx": "frost",
+      "duration": 3.0,
+      "say": [
+        "极寒降临——现在，你还醒着吗？",
+        "再熬夜，连骨头都要结霜了。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "极寒领域展开，风雪大作。",
+      "gentleSay": [
+        "冷是冷了点，但能让你清醒。"
+      ],
+      "goreFx": "blood"
+    }
+  ],
+  "behaviors": {
+    "file": "rules/wendigo.rules.yaml"
+  },
+  "llm": {
+    "enabled": false,
+    "personaPrompt": "你是北美传说中的温迪戈，用克制寒冷的语气讲极寒怪谈，尊重原住民文化，不超过80字。",
+    "storyTags": [
+      "北美",
+      "极寒",
+      "森林",
+      "鹿角"
+    ],
+    "maxTokens": 180,
+    "temperature": 0.9,
+    "fallbackScripts": [
+      "story/offline-1.md"
+    ]
+  },
+  "permissions": [
+    "window.foreground",
+    "system.idle",
+    "system.battery"
+  ],
+  "privacy": {
+    "sendsWindowTitle": false,
+    "sendsUserText": false
+  },
+  "sprites": {
+    "idle": "sprites/idle.png",
+    "happy": "sprites/happy.png",
+    "angry": "sprites/angry.png"
+  }
+}

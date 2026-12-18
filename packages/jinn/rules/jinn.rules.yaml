@@ -1,0 +1,54 @@
+schema: 1
+petId: jinn
+
+intents:
+  rest:      { interrupt: soft }
+  celebrate: { interrupt: hard }
+  talk:      { interrupt: soft }
+
+rules:
+  - id: night_active
+    when:
+      all:
+        - time: "20:00-04:00"
+        - pet.state: idle
+    do:
+      - anim: happy
+      - fx: smoke
+      - say: "夜来了，灯里的镇尼醒了。许个愿么？"
+    weight: 0.8
+    cooldown: 30m
+  - id: day_lazy
+    when:
+      all:
+        - time: "09:00-17:00"
+        - pet.state: idle
+    do:
+      - anim: sleep
+      - say: "白天别吵……让我在灯里再眯一会儿。"
+    weight: 0.35
+    cooldown: 60m
+    chance: 0.25
+  - id: focus_wish
+    when:
+      all:
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "pycharm64.exe", "devenv.exe", "winword.exe", "EXCEL.EXE", "wps.exe", "chrome.exe", "msedge.exe"]
+        - pet.state: idle
+    do:
+      - anim: happy
+      - say: "许个愿：今天准点下班。如你所愿……不过，得先把活干完。"
+    weight: 0.4
+    cooldown: 35m
+    chance: 0.3
+    requiresPermission: window.foreground
+  - id: pinch_curse
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - fx: sand
+      - say: "对镇尼不敬，小心愿望反噬。"
+      - mood: { anger: "+0.4" }
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+    intent: celebrate

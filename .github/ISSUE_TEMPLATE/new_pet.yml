@@ -1,0 +1,49 @@
+name: 新角色 / 新皮肤提案
+description: 提议一只新的民俗角色、换装皮肤或模型
+labels: ["new-pet"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 角色名 / 提案名
+      placeholder: "例：河童 · Kappa"
+    validations:
+      required: true
+  - type: input
+    id: origin
+    attributes:
+      label: 民俗出处
+      description: 必须为公版民俗、神话、古典文学或原创设计，不能是商业 IP
+      placeholder: "例：日本《百鬼夜行》/ 民间传说"
+    validations:
+      required: true
+  - type: dropdown
+    id: render
+    attributes:
+      label: 计划使用的渲染方式
+      options:
+        - 写实半身立绘（精灵模式）
+        - 分层 PNG（8 槽位）
+        - 3D GLB / VRM
+        - Live2D Cubism 4
+    validations:
+      required: true
+  - type: textarea
+    id: persona
+    attributes:
+      label: 角色特点、时段行为与技能
+      placeholder: "它白天/深夜会做什么？双击、长按、满能量大招分别是什么？"
+    validations:
+      required: true
+  - type: textarea
+    id: warning
+    attributes:
+      label: 内容分级与文化尊重说明
+      placeholder: "默认 gore_level、猎奇表现、是否需要尊重原住民文化标注等"
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 合规确认
+      options:
+        - label: 我确认该角色只取材公版民俗 / 古典文学或原创，不包含任何受版权保护的商业 IP 形象。
+          required: true

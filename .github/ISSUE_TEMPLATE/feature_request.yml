@@ -1,0 +1,25 @@
+name: 功能建议
+description: 提议新功能或体验改进
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么问题
+      placeholder: "目前 ... 不方便 / 缺少 ..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      placeholder: "可以怎么做？是否涉及规则 DSL、manifest 字段或渲染后端？"
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: 项目原则确认
+      options:
+        - label: 方案默认不联网、不要求登录或云服务，符合本地优先与隐私友好原则。
+        - label: 不引入需要商业授权的运行时（如新增第三方运行时会在 Issue 中说明许可）。

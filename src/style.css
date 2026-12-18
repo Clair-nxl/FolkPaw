@@ -1,0 +1,66 @@
+/* 透明桌面窗口：整页透明、无滚动条、禁止选中 */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+body {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+  font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+}
+
+/* 画布容器：与 manifest.canvas 的 200×240 保持一致 */
+#stage {
+  width: 200px;
+  height: 240px;
+}
+
+#stage canvas {
+  display: block;
+}
+
+/* 开发模式调试徽标（仅 import.meta.env.DEV 时创建）：放左下角、小字号，尽量不挡角色 */
+#debug {
+  position: fixed;
+  left: 2px;
+  bottom: 2px;
+  max-width: 196px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.42);
+  color: #ffffff;
+  font: 8px/1.3 Consolas, monospace;
+  white-space: pre;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0.82;
+}
+
+/* manifest 加载失败时的错误卡片 */
+.fatal {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  right: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(40, 16, 16, 0.92);
+  border: 1px solid #b5322e;
+  color: #ffe9e9;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.fatal pre {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-family: Consolas, monospace;
+}

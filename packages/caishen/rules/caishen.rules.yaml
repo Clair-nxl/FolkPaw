@@ -1,0 +1,68 @@
+schema: 1
+petId: caishen
+
+intents:
+  rest:      { interrupt: soft }
+  celebrate: { interrupt: hard }
+  talk:      { interrupt: soft }
+
+rules:
+  - id: work_spray_money
+    when:
+      all:
+        - time: "09:00-18:00"
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "pycharm64.exe", "devenv.exe", "winword.exe", "EXCEL.EXE", "wps.exe", "chrome.exe", "msedge.exe"]
+        - user.idle_minutes: "< 5"
+    do:
+      - skill: caishen_double_click
+    weight: 0.8
+    priority: 2
+    cooldown: 20m
+    intent: talk
+    requiresPermission: window.foreground
+  - id: festival_wuchu
+    when:
+      all:
+        - lunar: "01-05"
+    do:
+      - skill: caishen_energy_full
+      - fx: golden
+      - say: "正月初五迎财神，五路财神进家门！"
+    weight: 1.0
+    priority: 6
+    cooldown: 1h
+    intent: celebrate
+  - id: night_rest
+    when:
+      all:
+        - time: "22:30-06:00"
+        - user.idle_minutes: ">= 10"
+    do:
+      - anim: sleep
+      - say: "财神也要歇息，早睡养神，明日才能接住大财。"
+      - morph: { eyeOpen: 0.0, mouth: neutral }
+    weight: 0.9
+    cooldown: 25m
+    intent: rest
+  - id: lunch_reminder
+    when:
+      all:
+        - time: "11:30-13:00"
+        - user.idle_minutes: "< 5"
+        - pet.state: idle
+    do:
+      - anim: happy
+      - say: "民以食为天，午饭吃好，财运才牢！"
+    weight: 0.35
+    cooldown: 90m
+    chance: 0.25
+  - id: pinch_leak_money
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - say: "捏财神的脸，可是要漏财的！"
+      - mood: { anger: "+0.4" }
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+    intent: celebrate

@@ -1,0 +1,58 @@
+schema: 1
+petId: qitian_dasheng
+
+intents:
+  rest:      { interrupt: soft }
+  celebrate: { interrupt: hard }
+  talk:      { interrupt: soft }
+
+rules:
+  - id: work_staff
+    when:
+      all:
+        - time: "09:00-18:00"
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "pycharm64.exe", "devenv.exe", "winword.exe", "EXCEL.EXE", "wps.exe", "chrome.exe", "msedge.exe"]
+        - user.idle_minutes: "< 5"
+        - pet.state: idle
+    do:
+      - skill: qitian_dasheng_double_click
+    weight: 0.55
+    cooldown: 25m
+    chance: 0.35
+    intent: talk
+    requiresPermission: window.foreground
+  - id: noon_peach
+    when:
+      all:
+        - time: "12:00-14:00"
+        - user.idle_minutes: "< 5"
+        - pet.state: idle
+    do:
+      - anim: happy
+      - say: "晌午了，吃个蟠桃歇口气，活儿干不完的！"
+    weight: 0.4
+    cooldown: 90m
+    chance: 0.3
+  - id: night_guard
+    when:
+      all:
+        - time: "23:00-06:00"
+        - user.idle_minutes: ">= 10"
+    do:
+      - anim: sleep
+      - say: "夜深了，俺老孙替你守着，你先睡。"
+      - morph: { eyeOpen: 0.0, mouth: neutral }
+    weight: 0.85
+    cooldown: 25m
+    intent: rest
+  - id: pinch_fur
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - fx: cloud
+      - say: "俺老孙的毛，捏不得！再捏就变出三个俺！"
+      - mood: { anger: "+0.4" }
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+    intent: celebrate

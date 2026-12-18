@@ -1,0 +1,51 @@
+schema: 1
+petId: dokkaebi
+
+intents:
+  rest:      { interrupt: soft }
+  celebrate: { interrupt: hard }
+  talk:      { interrupt: soft }
+
+rules:
+  - id: night_prank
+    when:
+      all:
+        - time: "21:00-04:00"
+        - pet.state: idle
+    do:
+      - anim: happy
+      - fx: ghostfire
+      - say: "熄灯咯，猜猜我把你的东西藏哪儿了？"
+    weight: 0.8
+    cooldown: 25m
+  - id: focus_prank
+    when:
+      all:
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "pycharm64.exe", "devenv.exe", "winword.exe", "EXCEL.EXE", "wps.exe", "chrome.exe", "msedge.exe"]
+        - pet.state: idle
+    do:
+      - anim: happy
+      - say: "嘿嘿，又盯着屏幕不动？我数到三就晃窗口哦。"
+    weight: 0.4
+    cooldown: 30m
+    chance: 0.3
+    requiresPermission: window.foreground
+  - id: offering_good
+    on: { event: pat, count: 3, within: 10s }
+    do:
+      - anim: happy
+      - say: "供品收到！今天本鬼怪就乖一点。"
+      - mood: { joy: "+0.2" }
+    weight: 0.9
+    cooldown: 5m
+  - id: pinch_prank
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - fx: ghostfire
+      - say: "捏我？那我可要捏回去了！"
+      - mood: { anger: "+0.4" }
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+    intent: celebrate

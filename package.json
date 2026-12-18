@@ -1,0 +1,41 @@
+{
+  "name": "folkpaw",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "FolkPaw · 民俗灵宠 —— 民俗怪谈 IP × Agent 行为规划的桌面宠物平台",
+  "license": "MIT",
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "gen:sprites": "python scripts/build_sprites.py",
+    "gen:pets": "python scripts/gen_all_pets.py",
+    "gen:demos": "python scripts/gen_demo_packages.py"
+  },
+  "dependencies": {
+    "@pixi/core": "6.5.10",
+    "@pixi/display": "6.5.10",
+    "@pixi/loaders": "6.5.10",
+    "@pixi/math": "6.5.10",
+    "@pixi/sprite": "6.5.10",
+    "@pixi/utils": "6.5.10",
+    "@pixiv/three-vrm": "^3.6.1",
+    "@tauri-apps/api": "^2.0.0",
+    "lunar-javascript": "^1.7.9",
+    "pixi-live2d-display": "0.4.0",
+    "pixi.js": "^8.0.0",
+    "pixi6": "npm:pixi.js@6.5.10",
+    "three": "^0.187.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  }
+}

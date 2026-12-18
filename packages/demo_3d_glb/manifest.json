@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "1.0",
+  "id": "demo_3d_glb",
+  "name": {
+    "zh-CN": "3D 示例 · 小机器人",
+    "en": "3D Demo · Robot"
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "FolkPaw"
+  },
+  "license": "CC0-1.0",
+  "minAppVersion": "0.1.0",
+  "region": "DEMO",
+  "tags": [
+    "模型示例",
+    "3D"
+  ],
+  "summary": "3D 渲染管线演示：GLB 模型 + 内置骨骼动画片段（待机 / 跳跃 / 出拳 / 跳舞 / 坐下）。",
+  "persona": {
+    "personality": [
+      "模型渲染演示角色，用来验证 3D / Live2D 管线与交互。"
+    ],
+    "speechStyle": "简短直接",
+    "dialect": "zh-CN",
+    "greetings": {
+      "morning": [
+        "早上好，今天也试试新模型吧。"
+      ],
+      "night": [
+        "夜深了，模型也要休息。"
+      ],
+      "default": [
+        "点我试试互动。"
+      ]
+    }
+  },
+  "canvas": {
+    "width": 200,
+    "height": 240,
+    "anchor": [
+      0.5,
+      1.0
+    ],
+    "dpiScale": true
+  },
+  "slots": {},
+  "animations": {
+    "idle": {
+      "file": "anim/idle.json",
+      "loop": true,
+      "fps": 30
+    },
+    "happy": {
+      "file": "anim/happy.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "annoyed": {
+      "file": "anim/annoyed.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "skill": {
+      "file": "anim/skill.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "sleep": {
+      "file": "anim/sleep.json",
+      "loop": true,
+      "fps": 12
+    }
+  },
+  "hotspots": [
+    {
+      "id": "cheek_l",
+      "shape": "rect",
+      "x": 78,
+      "y": 62,
+      "w": 16,
+      "h": 14,
+      "action": "pinch"
+    },
+    {
+      "id": "cheek_r",
+      "shape": "rect",
+      "x": 106,
+      "y": 62,
+      "w": 16,
+      "h": 14,
+      "action": "pinch"
+    },
+    {
+      "id": "head",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 62,
+      "rx": 30,
+      "ry": 24,
+      "action": "pat"
+    },
+    {
+      "id": "body",
+      "shape": "rect",
+      "x": 55,
+      "y": 120,
+      "w": 90,
+      "h": 110,
+      "action": "drag"
+    }
+  ],
+  "energy": {
+    "max": 100,
+    "regenPerMinute": 8,
+    "initial": 60
+  },
+  "skills": [
+    {
+      "id": "demo_3d_glb_double_click",
+      "name": "打个招呼",
+      "gesture": "double_click",
+      "cost": 15,
+      "cooldown": 6,
+      "animation": "skill",
+      "fx": "sparkle",
+      "duration": 2.0,
+      "say": [
+        "看，我动起来了吧？",
+        "双击成功，再来一次！"
+      ],
+      "mood": {
+        "joy": "+0.1"
+      },
+      "desc": "跳一下并撒出星光。"
+    },
+    {
+      "id": "demo_3d_glb_long_press",
+      "name": "转个圈",
+      "gesture": "long_press",
+      "cost": 25,
+      "cooldown": 10,
+      "animation": "skill",
+      "fx": "golden",
+      "duration": 2.2,
+      "say": [
+        "转圈圈——",
+        "长按触发成功。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "原地转圈并冒出金色粒子。"
+    },
+    {
+      "id": "demo_3d_glb_energy_full",
+      "name": "大招",
+      "gesture": "energy_full",
+      "cost": 100,
+      "cooldown": 40,
+      "animation": "skill",
+      "fx": "cloud",
+      "duration": 2.6,
+      "say": [
+        "能量满了，放个大招！",
+        "这才是完整形态。"
+      ],
+      "mood": {
+        "joy": "+0.2"
+      },
+      "desc": "能量蓄满自动释放。"
+    }
+  ],
+  "behaviors": {
+    "file": "rules/demo_3d_glb.rules.yaml"
+  },
+  "llm": {
+    "enabled": false,
+    "personaPrompt": "你是 FolkPaw 的 3D 示例小机器人，用简短活泼的口吻回应，不超过 60 字。",
+    "storyTags": [
+      "示例"
+    ],
+    "maxTokens": 180,
+    "temperature": 0.9,
+    "fallbackScripts": [
+      "story/offline-1.md"
+    ]
+  },
+  "permissions": [
+    "window.foreground",
+    "system.idle",
+    "system.battery"
+  ],
+  "privacy": {
+    "sendsWindowTitle": false,
+    "sendsUserText": false
+  },
+  "model3d": {
+    "file": "model/robot.glb",
+    "format": "glb",
+    "animations": {
+      "idle": "Idle",
+      "happy": "Jump",
+      "annoyed": "Punch",
+      "skill": "Dance",
+      "sleep": "Sitting"
+    }
+  }
+}

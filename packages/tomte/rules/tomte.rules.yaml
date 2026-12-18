@@ -1,0 +1,51 @@
+schema: 1
+petId: tomte
+
+intents:
+  rest:      { interrupt: soft }
+  celebrate: { interrupt: hard }
+  talk:      { interrupt: soft }
+
+rules:
+  - id: winter_night
+    when:
+      all:
+        - time: "22:00-05:00"
+        - pet.state: idle
+    do:
+      - anim: happy
+      - fx: frost
+      - say: "冬夜长，炉火别灭，早点歇着。"
+    weight: 0.8
+    cooldown: 30m
+  - id: focus_tidy
+    when:
+      all:
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "pycharm64.exe", "devenv.exe", "winword.exe", "EXCEL.EXE", "wps.exe", "chrome.exe", "msedge.exe"]
+        - pet.state: idle
+    do:
+      - anim: happy
+      - say: "桌面又乱了……要不要我拿斧头帮你收拾？"
+    weight: 0.4
+    cooldown: 35m
+    chance: 0.3
+    requiresPermission: window.foreground
+  - id: porridge
+    on: { event: pat, count: 3, within: 10s }
+    do:
+      - anim: happy
+      - say: "粥碗满上了，今年我继续护着这户人家。"
+      - mood: { joy: "+0.2" }
+    weight: 0.9
+    cooldown: 5m
+  - id: pinch_red_eyes
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - fx: eyes
+      - say: "别碰我的帽子……红眼可不是好惹的。"
+      - mood: { anger: "+0.4" }
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+    intent: celebrate

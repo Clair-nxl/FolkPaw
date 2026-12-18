@@ -1,0 +1,44 @@
+schema: 1
+petId: bunyip
+
+intents:
+  rest:      { interrupt: soft }
+  celebrate: { interrupt: hard }
+  talk:      { interrupt: soft }
+
+rules:
+  - id: night_swamp
+    when:
+      all:
+        - time: "20:00-05:00"
+        - pet.state: idle
+    do:
+      - anim: happy
+      - fx: fog
+      - say: "水面凉了，沼泽里可热闹了。"
+    weight: 0.8
+    cooldown: 30m
+  - id: sitting_growl
+    when:
+      all:
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "pycharm64.exe", "devenv.exe", "winword.exe", "EXCEL.EXE", "wps.exe", "chrome.exe", "msedge.exe"]
+        - user.idle_minutes: "< 2"
+        - pet.state: idle
+    do:
+      - fx: water
+      - say: "吼……坐这么久，起来走两步，别被水草缠住。"
+    weight: 0.45
+    cooldown: 30m
+    chance: 0.35
+    requiresPermission: window.foreground
+  - id: pinch_splash
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - fx: water
+      - say: "别拽我尾巴——水花淹你屏幕！"
+      - mood: { anger: "+0.4" }
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+    intent: celebrate

@@ -1,0 +1,325 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bunyip",
+  "name": {
+    "zh-CN": "邦伊普水怪",
+    "en": "Bunyip"
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "FolkPaw",
+    "url": "https://github.com/folkpaw/folkpaw"
+  },
+  "license": "CC-BY-4.0",
+  "minAppVersion": "0.1.0",
+  "region": "ZZ-AU",
+  "tags": [
+    "澳洲",
+    "沼泽",
+    "水怪",
+    "水草"
+  ],
+  "summary": "澳洲内陆沼泽里的水怪，平时躲在屏幕底部的草丛里，拖拽时像被拉进水里，久坐会低吼提醒。",
+  "folklore_origin": "澳大利亚公版内陆水域传说水怪 Bunyip",
+  "content_warning": "含沼泽、水下低吼与巨口惊悚",
+  "gore_level": 1,
+  "style_variants": {
+    "folklore_dark": {
+      "label": "暗黑原味",
+      "saturation": 1.0,
+      "brightness": 1.0,
+      "goreFx": false,
+      "desc": "保留民俗原本的怪谈气质"
+    },
+    "gothic_gore": {
+      "label": "恐怖猎奇",
+      "saturation": 1.25,
+      "brightness": 0.92,
+      "goreFx": true,
+      "desc": "更浓烈阴冷，解锁猎奇特效"
+    },
+    "cute_counter": {
+      "label": "反差萌",
+      "saturation": 1.35,
+      "brightness": 1.12,
+      "goreFx": false,
+      "desc": "提亮配色，弱化恐怖感"
+    }
+  },
+  "persona": {
+    "personality": [
+      "澳洲沼泽里的水怪，憨憨的，但别惹它张嘴。",
+      "喜欢潮湿与雨天，躲在屏幕底部的草丛里。",
+      "拖拽它会以为你在拉它下水。"
+    ],
+    "speechStyle": "慢吞吞的澳洲乡野口吻，爱用沼泽、水草打比方",
+    "dialect": "zh-CN",
+    "greetings": {
+      "morning": [
+        "日头太晒，让我在泥里泡一会儿。"
+      ],
+      "night": [
+        "水面凉了，出来透透气。"
+      ]
+    }
+  },
+  "canvas": {
+    "width": 200,
+    "height": 240,
+    "anchor": [
+      0.5,
+      1.0
+    ],
+    "dpiScale": true
+  },
+  "slots": {
+    "body": {
+      "layers": [
+        "base/body.png"
+      ],
+      "z": 10
+    },
+    "face": {
+      "layers": [
+        "face/base.png"
+      ],
+      "z": 20,
+      "morph": [
+        "mouth",
+        "blush",
+        "eyeOpen"
+      ]
+    },
+    "hair": {
+      "layers": [
+        "hair/hair.png"
+      ],
+      "z": 30,
+      "optional": true
+    },
+    "hat": {
+      "layers": [
+        "hat/hat.png"
+      ],
+      "z": 40,
+      "optional": true
+    },
+    "top": {
+      "layers": [
+        "top/robe.png"
+      ],
+      "z": 50
+    },
+    "prop": {
+      "layers": [
+        "prop/prop.png"
+      ],
+      "z": 60,
+      "optional": true
+    },
+    "fx": {
+      "layers": [
+        "fx/aura.png"
+      ],
+      "z": 70,
+      "blend": "screen",
+      "optional": true
+    }
+  },
+  "skin_slots": [
+    "hat",
+    "top",
+    "prop",
+    "fx"
+  ],
+  "morph": {
+    "mouth": {
+      "type": "enum",
+      "values": {
+        "neutral": 0,
+        "smile": 1,
+        "angry": 2
+      }
+    },
+    "blush": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    "eyeOpen": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  },
+  "animations": {
+    "idle": {
+      "file": "anim/idle.json",
+      "loop": true,
+      "fps": 30
+    },
+    "sleep": {
+      "file": "anim/sleep.json",
+      "loop": true,
+      "fps": 12
+    },
+    "happy": {
+      "file": "anim/happy.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "annoyed": {
+      "file": "anim/annoyed.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "skill": {
+      "file": "anim/skill.json",
+      "loop": false,
+      "next": "idle"
+    }
+  },
+  "hotspots": [
+    {
+      "id": "cheek_l",
+      "shape": "rect",
+      "x": 63,
+      "y": 125,
+      "w": 27,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "cheek_r",
+      "shape": "rect",
+      "x": 110,
+      "y": 125,
+      "w": 27,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "head",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 117,
+      "rx": 57,
+      "ry": 42,
+      "action": "pat"
+    },
+    {
+      "id": "body",
+      "shape": "rect",
+      "x": 33,
+      "y": 159,
+      "w": 134,
+      "h": 80,
+      "action": "drag"
+    }
+  ],
+  "energy": {
+    "max": 100,
+    "regenPerMinute": 6,
+    "initial": 45
+  },
+  "skills": [
+    {
+      "id": "bunyip_double_click",
+      "name": "水花四溅",
+      "gesture": "double_click",
+      "cost": 15,
+      "cooldown": 6,
+      "animation": "skill",
+      "fx": "water",
+      "duration": 3.0,
+      "say": [
+        "扑通——别站太近，水花可不长眼。",
+        "泥底下有东西动了一下。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "沼泽水面翻起浪花。",
+      "gentleSay": [
+        "溅你一身水花，凉快凉快。"
+      ]
+    },
+    {
+      "id": "bunyip_long_press",
+      "name": "沼泽雾",
+      "gesture": "long_press",
+      "cost": 25,
+      "cooldown": 12,
+      "animation": "skill",
+      "fx": "fog",
+      "duration": 2.6,
+      "say": [
+        "雾一起，谁也找不到我。",
+        "水草缠脚了吧？别乱动。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "沼泽雾气弥漫。",
+      "gentleSay": [
+        "起雾了，路滑，慢点走。"
+      ]
+    },
+    {
+      "id": "bunyip_energy_full",
+      "name": "巨口低吼",
+      "gesture": "energy_full",
+      "cost": 100,
+      "cooldown": 45,
+      "animation": "skill",
+      "fx": "water",
+      "duration": 3.0,
+      "say": [
+        "吼——！别在沼泽边久坐，腿会被叼走的。",
+        "血盆大口一张，水草都得让路。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "水浪暴涨，巨口低吼。",
+      "gentleSay": [
+        "吼一声，替你赶走困意。"
+      ],
+      "goreFx": "blood"
+    }
+  ],
+  "behaviors": {
+    "file": "rules/bunyip.rules.yaml"
+  },
+  "llm": {
+    "enabled": false,
+    "personaPrompt": "你是澳洲沼泽水怪 Bunyip，用乡野口吻讲沼泽怪谈，不超过80字。",
+    "storyTags": [
+      "澳洲",
+      "沼泽",
+      "水怪",
+      "水草"
+    ],
+    "maxTokens": 180,
+    "temperature": 0.9,
+    "fallbackScripts": [
+      "story/offline-1.md"
+    ]
+  },
+  "permissions": [
+    "window.foreground",
+    "system.idle",
+    "system.battery"
+  ],
+  "privacy": {
+    "sendsWindowTitle": false,
+    "sendsUserText": false
+  },
+  "sprites": {
+    "idle": "sprites/idle.png",
+    "happy": "sprites/happy.png",
+    "angry": "sprites/angry.png"
+  }
+}

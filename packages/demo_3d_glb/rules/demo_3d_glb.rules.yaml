@@ -1,0 +1,25 @@
+schema: 1
+petId: demo_3d_glb
+
+rules:
+  - id: pinch_react
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - fx: sparkle
+      - say: "别捏了，机器人也会生气的！"
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+  - id: work_peek
+    when:
+      all:
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "chrome.exe", "msedge.exe"]
+        - pet.state: idle
+    do:
+      - anim: happy
+      - say: "写代码呢？我在旁边给你加油。"
+    weight: 0.35
+    cooldown: 30m
+    chance: 0.3
+    requiresPermission: window.foreground

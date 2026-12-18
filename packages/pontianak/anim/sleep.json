@@ -1,0 +1,72 @@
+{
+  "name": "sleep",
+  "duration": 3.8,
+  "loop": true,
+  "procedural": {
+    "type": "breath",
+    "period": 3.8,
+    "scaleY": 0.022,
+    "scaleX": 0.01,
+    "y": -3
+  },
+  "morphs": {
+    "mouth": "neutral",
+    "eyeOpen": 0.0,
+    "blush": 0.35
+  },
+  "tracks": [
+    {
+      "target": "root",
+      "keys": [
+        {
+          "t": 0,
+          "y": 6,
+          "r": 0.025
+        },
+        {
+          "t": 3.8,
+          "y": 6,
+          "r": 0.025
+        }
+      ]
+    },
+    {
+      "target": "hair",
+      "pivot": [
+        100,
+        96
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "r": 0.04
+        },
+        {
+          "t": 1.9,
+          "r": 0.02
+        },
+        {
+          "t": 3.8,
+          "r": 0.04
+        }
+      ]
+    },
+    {
+      "target": "fx",
+      "keys": [
+        {
+          "t": 0,
+          "alpha": 0.3
+        },
+        {
+          "t": 1.9,
+          "alpha": 0.6
+        },
+        {
+          "t": 3.8,
+          "alpha": 0.3
+        }
+      ]
+    }
+  ]
+}

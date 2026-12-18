@@ -1,0 +1,55 @@
+schema: 1
+petId: yuki_onna
+
+intents:
+  rest:      { interrupt: soft }
+  celebrate: { interrupt: hard }
+  talk:      { interrupt: soft }
+
+rules:
+  - id: night_frost
+    when:
+      all:
+        - time: "22:00-05:00"
+        - pet.state: idle
+    do:
+      - anim: happy
+      - fx: frost
+      - say: "雪落无声，你听见了吗？"
+    weight: 0.8
+    cooldown: 30m
+  - id: summer_lazy
+    when:
+      all:
+        - time: "12:00-15:00"
+        - user.idle_minutes: "< 3"
+        - pet.state: idle
+    do:
+      - anim: sleep
+      - say: "……太暖了，让我化一会儿。"
+    weight: 0.4
+    cooldown: 60m
+    chance: 0.3
+  - id: focus_peek
+    when:
+      all:
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "pycharm64.exe", "devenv.exe", "winword.exe", "EXCEL.EXE", "wps.exe", "chrome.exe", "msedge.exe"]
+        - pet.state: idle
+    do:
+      - anim: happy
+      - say: "手指都冻僵了吧？停下来暖暖。"
+    weight: 0.35
+    cooldown: 35m
+    chance: 0.3
+    requiresPermission: window.foreground
+  - id: pinch_freeze
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - fx: frost
+      - say: "再捏，你的手可就冻在屏幕上了。"
+      - mood: { anger: "+0.4" }
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+    intent: celebrate

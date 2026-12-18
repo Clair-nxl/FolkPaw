@@ -1,0 +1,325 @@
+{
+  "schemaVersion": "1.0",
+  "id": "jinn",
+  "name": {
+    "zh-CN": "镇尼",
+    "en": "Jinn"
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "FolkPaw",
+    "url": "https://github.com/folkpaw/folkpaw"
+  },
+  "license": "CC-BY-4.0",
+  "minAppVersion": "0.1.0",
+  "region": "ZZ-ME",
+  "tags": [
+    "中东",
+    "神灯",
+    "沙暴",
+    "愿望"
+  ],
+  "summary": "从古老神灯里冒出的黑烟巨灵，熔岩眼，爱做“愿望式问答”，白天懒夜里活跃。",
+  "folklore_origin": "《一千零一夜》与阿拉伯公版传说中的镇尼 Jinn",
+  "content_warning": "含黑烟、诅咒与愿望反噬意象",
+  "gore_level": 1,
+  "style_variants": {
+    "folklore_dark": {
+      "label": "暗黑原味",
+      "saturation": 1.0,
+      "brightness": 1.0,
+      "goreFx": false,
+      "desc": "保留民俗原本的怪谈气质"
+    },
+    "gothic_gore": {
+      "label": "恐怖猎奇",
+      "saturation": 1.25,
+      "brightness": 0.92,
+      "goreFx": true,
+      "desc": "更浓烈阴冷，解锁猎奇特效"
+    },
+    "cute_counter": {
+      "label": "反差萌",
+      "saturation": 1.35,
+      "brightness": 1.12,
+      "goreFx": false,
+      "desc": "提亮配色，弱化恐怖感"
+    }
+  },
+  "persona": {
+    "personality": [
+      "古老神灯里的镇尼，语气傲慢，喜欢把愿望讲成警告。",
+      "白天懒洋洋，入夜后精神百倍。",
+      "承诺必达，但总爱加一句“小心你所求”。"
+    ],
+    "speechStyle": "华丽而危险的许愿腔，爱说“如你所愿……不过”",
+    "dialect": "zh-CN",
+    "greetings": {
+      "morning": [
+        "白天？别吵，让我在灯里再眯一会儿。"
+      ],
+      "night": [
+        "许个愿吧——不过，后果自负。"
+      ]
+    }
+  },
+  "canvas": {
+    "width": 200,
+    "height": 240,
+    "anchor": [
+      0.5,
+      1.0
+    ],
+    "dpiScale": true
+  },
+  "slots": {
+    "body": {
+      "layers": [
+        "base/body.png"
+      ],
+      "z": 10
+    },
+    "face": {
+      "layers": [
+        "face/base.png"
+      ],
+      "z": 20,
+      "morph": [
+        "mouth",
+        "blush",
+        "eyeOpen"
+      ]
+    },
+    "hair": {
+      "layers": [
+        "hair/hair.png"
+      ],
+      "z": 30,
+      "optional": true
+    },
+    "hat": {
+      "layers": [
+        "hat/hat.png"
+      ],
+      "z": 40,
+      "optional": true
+    },
+    "top": {
+      "layers": [
+        "top/robe.png"
+      ],
+      "z": 50
+    },
+    "prop": {
+      "layers": [
+        "prop/prop.png"
+      ],
+      "z": 60,
+      "optional": true
+    },
+    "fx": {
+      "layers": [
+        "fx/aura.png"
+      ],
+      "z": 70,
+      "blend": "screen",
+      "optional": true
+    }
+  },
+  "skin_slots": [
+    "hat",
+    "top",
+    "prop",
+    "fx"
+  ],
+  "morph": {
+    "mouth": {
+      "type": "enum",
+      "values": {
+        "neutral": 0,
+        "smile": 1,
+        "angry": 2
+      }
+    },
+    "blush": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    "eyeOpen": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  },
+  "animations": {
+    "idle": {
+      "file": "anim/idle.json",
+      "loop": true,
+      "fps": 30
+    },
+    "sleep": {
+      "file": "anim/sleep.json",
+      "loop": true,
+      "fps": 12
+    },
+    "happy": {
+      "file": "anim/happy.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "annoyed": {
+      "file": "anim/annoyed.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "skill": {
+      "file": "anim/skill.json",
+      "loop": false,
+      "next": "idle"
+    }
+  },
+  "hotspots": [
+    {
+      "id": "cheek_l",
+      "shape": "rect",
+      "x": 67,
+      "y": 129,
+      "w": 24,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "cheek_r",
+      "shape": "rect",
+      "x": 109,
+      "y": 129,
+      "w": 24,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "head",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 121,
+      "rx": 51,
+      "ry": 42,
+      "action": "pat"
+    },
+    {
+      "id": "body",
+      "shape": "rect",
+      "x": 40,
+      "y": 159,
+      "w": 120,
+      "h": 80,
+      "action": "drag"
+    }
+  ],
+  "energy": {
+    "max": 100,
+    "regenPerMinute": 7,
+    "initial": 45
+  },
+  "skills": [
+    {
+      "id": "jinn_double_click",
+      "name": "黑烟缠身",
+      "gesture": "double_click",
+      "cost": 15,
+      "cooldown": 6,
+      "animation": "skill",
+      "fx": "smoke",
+      "duration": 2.6,
+      "say": [
+        "如你所愿——黑烟先替你开路。",
+        "烟雾里，藏着没说出口的愿望。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "黑烟从神灯里涌出。",
+      "gentleSay": [
+        "给你一缕暖烟，驱驱寒气。"
+      ]
+    },
+    {
+      "id": "jinn_long_press",
+      "name": "沙暴边缘",
+      "gesture": "long_press",
+      "cost": 25,
+      "cooldown": 12,
+      "animation": "skill",
+      "fx": "sand",
+      "duration": 2.6,
+      "say": [
+        "沙暴起，别许太贪的愿望。",
+        "听，沙里有人在低语你的名字。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "金色沙暴横扫屏幕。",
+      "gentleSay": [
+        "风沙大，我替你挡一挡。"
+      ]
+    },
+    {
+      "id": "jinn_energy_full",
+      "name": "扭曲愿望",
+      "gesture": "energy_full",
+      "cost": 100,
+      "cooldown": 45,
+      "animation": "skill",
+      "fx": "golden",
+      "duration": 2.8,
+      "say": [
+        "愿望已受理——代价，稍后送达。",
+        "看清楚了，这可是你自己许的愿。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "金光迸发，如你所愿。",
+      "gentleSay": [
+        "灯神显灵，愿你今日顺遂。"
+      ],
+      "goreFx": "eyes"
+    }
+  ],
+  "behaviors": {
+    "file": "rules/jinn.rules.yaml"
+  },
+  "llm": {
+    "enabled": false,
+    "personaPrompt": "你是《一千零一夜》里的镇尼，用华丽危险的许愿口吻讲故事，不超过80字。",
+    "storyTags": [
+      "中东",
+      "神灯",
+      "沙暴",
+      "愿望"
+    ],
+    "maxTokens": 180,
+    "temperature": 0.9,
+    "fallbackScripts": [
+      "story/offline-1.md"
+    ]
+  },
+  "permissions": [
+    "window.foreground",
+    "system.idle",
+    "system.battery"
+  ],
+  "privacy": {
+    "sendsWindowTitle": false,
+    "sendsUserText": false
+  },
+  "sprites": {
+    "idle": "sprites/idle.png",
+    "happy": "sprites/happy.png",
+    "angry": "sprites/angry.png"
+  }
+}

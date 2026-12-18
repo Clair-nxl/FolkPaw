@@ -1,0 +1,51 @@
+schema: 1
+petId: pontianak
+
+intents:
+  rest:      { interrupt: soft }
+  celebrate: { interrupt: hard }
+  talk:      { interrupt: soft }
+
+rules:
+  - id: night_whisper
+    when:
+      all:
+        - time: "22:00-04:00"
+        - pet.state: idle
+    do:
+      - anim: happy
+      - fx: fog
+      - say: "夜雨落下来的时候，你听见谁在低语吗？"
+    weight: 0.8
+    cooldown: 30m
+  - id: focus_peek
+    when:
+      all:
+        - window.process_in: ["Code.exe", "idea64.exe", "WindowsTerminal.exe", "Cursor.exe", "pycharm64.exe", "devenv.exe", "winword.exe", "EXCEL.EXE", "wps.exe", "chrome.exe", "msedge.exe"]
+        - pet.state: idle
+    do:
+      - anim: happy
+      - say: "这么晚还没睡？别让灯一直亮着。"
+    weight: 0.35
+    cooldown: 35m
+    chance: 0.3
+    requiresPermission: window.foreground
+  - id: pat_shy
+    on: { event: pat, count: 2, within: 10s }
+    do:
+      - anim: happy
+      - say: "别、别摸头……头发会乱的。"
+      - mood: { joy: "+0.15" }
+    weight: 0.85
+    cooldown: 5m
+  - id: pinch_scream
+    on: { event: pinch, count: 3, within: 20s }
+    do:
+      - anim: annoyed
+      - fx: bats
+      - say: "别碰我的脸——！"
+      - mood: { anger: "+0.4" }
+    weight: 0.99
+    priority: 3
+    cooldown: 0s
+    intent: celebrate

@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "1.0",
+  "id": "dokkaebi",
+  "name": {
+    "zh-CN": "鬼怪",
+    "en": "Dokkaebi"
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "FolkPaw",
+    "url": "https://github.com/folkpaw/folkpaw"
+  },
+  "license": "CC-BY-4.0",
+  "minAppVersion": "0.1.0",
+  "region": "ZZ-KR",
+  "tags": [
+    "韩国",
+    "恶作剧",
+    "鬼火",
+    "民俗"
+  ],
+  "summary": "爱恶作剧也会索命的韩国民间鬼怪，夜里晃鬼火、裂口笑，给供品就变乖。",
+  "folklore_origin": "韩国公版民间传说中的鬼怪 Dokkaebi（顽皮爱恶作剧）",
+  "content_warning": "含鬼火、裂口面具与恶作剧惊悚",
+  "gore_level": 1,
+  "style_variants": {
+    "folklore_dark": {
+      "label": "暗黑原味",
+      "saturation": 1.0,
+      "brightness": 1.0,
+      "goreFx": false,
+      "desc": "保留民俗原本的怪谈气质"
+    },
+    "gothic_gore": {
+      "label": "恐怖猎奇",
+      "saturation": 1.25,
+      "brightness": 0.92,
+      "goreFx": true,
+      "desc": "更浓烈阴冷，解锁猎奇特效"
+    },
+    "cute_counter": {
+      "label": "反差萌",
+      "saturation": 1.35,
+      "brightness": 1.12,
+      "goreFx": false,
+      "desc": "提亮配色，弱化恐怖感"
+    }
+  },
+  "persona": {
+    "personality": [
+      "顽皮、爱恶作剧，笑声比鬼火先到。",
+      "嘴上吓人，其实最馋甜食和供品。",
+      "被无视会生气，被投喂就变乖。"
+    ],
+    "speechStyle": "带笑的黑幽默，爱用“嘿嘿”“猜猜看”开头",
+    "dialect": "zh-CN",
+    "greetings": {
+      "morning": [
+        "嘿嘿，白天也敢看我？胆子不小。"
+      ],
+      "night": [
+        "熄灯了……该轮到我玩了。"
+      ]
+    }
+  },
+  "canvas": {
+    "width": 200,
+    "height": 240,
+    "anchor": [
+      0.5,
+      1.0
+    ],
+    "dpiScale": true
+  },
+  "slots": {
+    "body": {
+      "layers": [
+        "base/body.png"
+      ],
+      "z": 10
+    },
+    "face": {
+      "layers": [
+        "face/base.png"
+      ],
+      "z": 20,
+      "morph": [
+        "mouth",
+        "blush",
+        "eyeOpen"
+      ]
+    },
+    "hair": {
+      "layers": [
+        "hair/hair.png"
+      ],
+      "z": 30,
+      "optional": true
+    },
+    "hat": {
+      "layers": [
+        "hat/hat.png"
+      ],
+      "z": 40,
+      "optional": true
+    },
+    "top": {
+      "layers": [
+        "top/robe.png"
+      ],
+      "z": 50
+    },
+    "prop": {
+      "layers": [
+        "prop/prop.png"
+      ],
+      "z": 60,
+      "optional": true
+    },
+    "fx": {
+      "layers": [
+        "fx/aura.png"
+      ],
+      "z": 70,
+      "blend": "screen",
+      "optional": true
+    }
+  },
+  "skin_slots": [
+    "hat",
+    "top",
+    "prop",
+    "fx"
+  ],
+  "morph": {
+    "mouth": {
+      "type": "enum",
+      "values": {
+        "neutral": 0,
+        "smile": 1,
+        "angry": 2
+      }
+    },
+    "blush": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    "eyeOpen": {
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  },
+  "animations": {
+    "idle": {
+      "file": "anim/idle.json",
+      "loop": true,
+      "fps": 30
+    },
+    "sleep": {
+      "file": "anim/sleep.json",
+      "loop": true,
+      "fps": 12
+    },
+    "happy": {
+      "file": "anim/happy.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "annoyed": {
+      "file": "anim/annoyed.json",
+      "loop": false,
+      "next": "idle"
+    },
+    "skill": {
+      "file": "anim/skill.json",
+      "loop": false,
+      "next": "idle"
+    }
+  },
+  "hotspots": [
+    {
+      "id": "cheek_l",
+      "shape": "rect",
+      "x": 65,
+      "y": 125,
+      "w": 26,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "cheek_r",
+      "shape": "rect",
+      "x": 109,
+      "y": 125,
+      "w": 26,
+      "h": 21,
+      "action": "pinch"
+    },
+    {
+      "id": "head",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 117,
+      "rx": 55,
+      "ry": 42,
+      "action": "pat"
+    },
+    {
+      "id": "body",
+      "shape": "rect",
+      "x": 36,
+      "y": 159,
+      "w": 129,
+      "h": 80,
+      "action": "drag"
+    }
+  ],
+  "energy": {
+    "max": 100,
+    "regenPerMinute": 7,
+    "initial": 45
+  },
+  "skills": [
+    {
+      "id": "dokkaebi_double_click",
+      "name": "鬼火棒",
+      "gesture": "double_click",
+      "cost": 15,
+      "cooldown": 6,
+      "animation": "skill",
+      "fx": "ghostfire",
+      "duration": 2.6,
+      "say": [
+        "鬼火棒一挥，今晚别想早睡！",
+        "嘿嘿，看见那几团火了吗？"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "挥舞鬼火棒，青绿鬼火四散。",
+      "gentleSay": [
+        "点几盏小灯，陪你到天亮。"
+      ]
+    },
+    {
+      "id": "dokkaebi_long_press",
+      "name": "裂口面具",
+      "gesture": "long_press",
+      "cost": 25,
+      "cooldown": 12,
+      "animation": "skill",
+      "fx": "eyes",
+      "duration": 2.4,
+      "say": [
+        "面具裂开了……要不要看看里面？",
+        "嘿嘿，别眨眼，我数到三。"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "黑暗中睁开好几双眼睛。",
+      "gentleSay": [
+        "戴个面具逗你笑，别怕。"
+      ]
+    },
+    {
+      "id": "dokkaebi_energy_full",
+      "name": "恶作剧之夜",
+      "gesture": "energy_full",
+      "cost": 100,
+      "cooldown": 45,
+      "animation": "skill",
+      "fx": "bats",
+      "duration": 2.8,
+      "say": [
+        "熄灯咯——今晚的恶作剧开始了！",
+        "藏好的东西，自己去找吧！"
+      ],
+      "mood": {
+        "joy": "+0.12"
+      },
+      "desc": "蝙蝠群掠过屏幕。",
+      "gentleSay": [
+        "一群小蝙蝠，飞过去就散了。"
+      ]
+    }
+  ],
+  "behaviors": {
+    "file": "rules/dokkaebi.rules.yaml"
+  },
+  "llm": {
+    "enabled": false,
+    "personaPrompt": "你是韩国鬼怪 Dokkaebi，用顽皮黑幽默口吻讲都市怪谈，不超过80字。",
+    "storyTags": [
+      "韩国",
+      "恶作剧",
+      "鬼火",
+      "民俗"
+    ],
+    "maxTokens": 180,
+    "temperature": 0.9,
+    "fallbackScripts": [
+      "story/offline-1.md"
+    ]
+  },
+  "permissions": [
+    "window.foreground",
+    "system.idle",
+    "system.battery"
+  ],
+  "privacy": {
+    "sendsWindowTitle": false,
+    "sendsUserText": false
+  },
+  "sprites": {
+    "idle": "sprites/idle.png",
+    "happy": "sprites/happy.png",
+    "angry": "sprites/angry.png"
+  }
+}

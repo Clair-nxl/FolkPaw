@@ -1,0 +1,28 @@
+MIT License
+
+Copyright (c) 2026 FolkPaw Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+注意 / Note:
+- 本许可适用于 FolkPaw 的源代码（`src/`、`src-tauri/`、`scripts/` 等）。
+- `packages/` 下的角色包与模型示例包含第三方素材或单独许可，详见各包 `LICENSE` / `CREDITS.md` 与根目录 `THIRD_PARTY_NOTICES.md`。
+- `packages/_lib/live2dcubismcore.min.js` 为 Live2D Inc. 的专有软件（Live2D Proprietary Software License），不适用 MIT 许可。
