@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-注意 / Note:
-- 本许可适用于 FolkPaw 的源代码（`src/`、`src-tauri/`、`scripts/` 等）。
-- `packages/` 下的角色包与模型示例包含第三方素材或单独许可，详见各包 `LICENSE` / `CREDITS.md` 与根目录 `THIRD_PARTY_NOTICES.md`。
-- `packages/_lib/live2dcubismcore.min.js` 为 Live2D Inc. 的专有软件（Live2D Proprietary Software License），不适用 MIT 许可。

@@ -1,6 +1,6 @@
 # 第三方组件与素材声明
 
-FolkPaw 源代码以 [MIT License](LICENSE) 发布。以下列出随项目分发的第三方依赖、模型与素材及其许可。
+FolkPaw 源代码（`src/`、`src-tauri/`、`scripts/` 等）以 [MIT License](LICENSE) 发布。`packages/` 下的角色包与模型示例包含第三方素材或单独许可，`packages/_lib/live2dcubismcore.min.js` 为 Live2D Inc. 的专有软件（Live2D Proprietary Software License），不适用 MIT 许可。以下列出随项目分发的第三方依赖、模型与素材及其许可。
 
 ## 运行时依赖
 
